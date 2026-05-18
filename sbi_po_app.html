@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#080810">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SBI PO 2026">
+<title>SBI PO 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080810;
+  --surface: #0e0e1c;
+  --card: #131320;
+  --border: #1e1e32;
+  --border2: #252540;
+  --text: #e8e8f8;
+  --muted: #6060a0;
+  --muted2: #3a3a5a;
+  --q: #3d8ef8;
+  --r: #a855f7;
+  --en: #3ecf8e;
+  --ga: #f87171;
+  --cm: #f5c842;
+  --ph1: #3d8ef8;
+  --ph2: #a855f7;
+  --ph3: #f5c842;
+  --danger: #ef4444;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:'Inter','DM Sans',sans-serif;display:flex;flex-direction:column;position:fixed;width:100%;height:100%;overscroll-behavior:none}
+button,input,textarea{font-family:inherit;cursor:pointer;outline:none;border:none;background:none}
+input,textarea{color:var(--text)}
+::-webkit-scrollbar{width:2px;height:2px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:1px}
+
+/* ── SPLASH ── */
+#splash{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity .4s ease}
+#splash.hide{opacity:0;pointer-events:none}
+.splash-logo{font-family:'Bebas Neue',sans-serif;font-size:4rem;letter-spacing:.1em;color:#fff;line-height:1}
+.splash-sub{font-size:.7rem;color:var(--muted);letter-spacing:.2em;font-family:'JetBrains Mono',monospace}
+.splash-bar-wrap{width:160px;height:2px;background:var(--border);border-radius:1px;overflow:hidden;margin-top:8px}
+.splash-bar{height:100%;background:linear-gradient(90deg,var(--q),var(--r),var(--en),var(--ga),var(--cm));border-radius:1px;animation:splashLoad 1.2s ease forwards}
+@keyframes splashLoad{from{width:0}to{width:100%}}
+
+/* ── SCREENS ── */
+#screens{flex:1;overflow:hidden;position:relative}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:calc(70px + var(--safe-bottom))}
+.screen.hidden{display:none}
+
+/* ── BOTTOM NAV ── */
+#bottom-nav{height:calc(58px + var(--safe-bottom));background:var(--surface);border-top:1px solid var(--border);display:flex;align-items:flex-start;padding-top:6px;padding-bottom:var(--safe-bottom);position:relative;z-index:50}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nav-icon{font-size:1.3rem;line-height:1}
+.nav-label{font-size:.58rem;font-weight:600;letter-spacing:.04em;color:var(--muted);transition:color .15s;text-transform:uppercase}
+.nav-item.active .nav-label{color:var(--cm)}
+.nav-dot{width:4px;height:4px;border-radius:50%;background:var(--cm);margin:0 auto;opacity:0;transition:opacity .15s}
+.nav-item.active .nav-dot{opacity:1}
+
+/* ── HEADER ── */
+.app-header{padding:calc(12px + var(--safe-top)) 16px 10px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:40}
+.header-row{display:flex;align-items:center;justify-content:space-between}
+.header-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.08em;color:#fff;line-height:1}
+.header-sub{font-size:.58rem;color:var(--muted);letter-spacing:.1em;font-family:'JetBrains Mono',monospace;margin-top:2px}
+.header-badge{font-size:.58rem;font-weight:700;padding:3px 8px;border-radius:20px;letter-spacing:.06em;font-family:'JetBrains Mono',monospace;text-transform:uppercase}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+.card-sm{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+
+/* ── PROGRESS ── */
+.prog-wrap{margin-top:8px}
+.prog-row{display:flex;justify-content:space-between;font-size:.6rem;color:var(--muted);margin-bottom:4px;font-family:'JetBrains Mono',monospace}
+.prog-track{height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;border-radius:2px;transition:width .4s ease}
+
+/* ── TODAY SCREEN ── */
+.day-hero{padding:16px;background:linear-gradient(135deg,var(--surface) 0%,var(--bg) 100%);border-bottom:1px solid var(--border)}
+.hero-date{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:.04em;color:#fff;line-height:1}
+.hero-meta{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}
+.phase-pill{font-size:.58rem;font-weight:700;padding:2px 7px;border-radius:20px;letter-spacing:.06em;font-family:'JetBrains Mono',monospace}
+.mock-pill{background:rgba(245,200,66,.15);color:#fcd34d;border:1px solid rgba(245,200,66,.3);font-size:.55rem;font-weight:700;padding:2px 6px;border-radius:20px;font-family:'JetBrains Mono',monospace;letter-spacing:.06em}
+.exam-pill{background:rgba(224,92,122,.15);color:#f9a8d4;border:1px solid rgba(224,92,122,.3);font-size:.55rem;font-weight:700;padding:2px 6px;border-radius:20px;font-family:'JetBrains Mono',monospace}
+
+/* Section tabs */
+.sec-tabs{display:flex;gap:0;overflow-x:auto;background:var(--surface);border-bottom:1px solid var(--border);-webkit-overflow-scrolling:touch}
+.sec-tabs::-webkit-scrollbar{display:none}
+.sec-tab{flex:0 0 auto;padding:9px 14px;font-size:.65rem;font-weight:700;letter-spacing:.05em;color:var(--muted2);border-bottom:2.5px solid transparent;cursor:pointer;text-transform:uppercase;transition:all .15s;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:2px}
+.sec-tab.active{color:#fff;border-bottom-color:currentColor}
+.sec-tab-count{font-size:.5rem;font-family:'JetBrains Mono',monospace;color:inherit;opacity:.7}
+
+/* Section mini bars */
+.mini-bars{padding:8px 16px 4px;background:var(--bg);display:flex;flex-direction:column;gap:5px}
+.mini-bar-row{display:flex;align-items:center;gap:8px}
+.mini-bar-label{font-size:.55rem;font-family:'JetBrains Mono',monospace;width:60px;flex-shrink:0}
+.mini-bar-track{flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.mini-bar-fill{height:100%;border-radius:2px;transition:width .3s}
+.mini-bar-count{font-size:.5rem;font-family:'JetBrains Mono',monospace;color:var(--muted);width:24px;text-align:right}
+
+/* Task items */
+.task-list{padding:10px 16px;display:flex;flex-direction:column;gap:6px}
+.task-item{display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px 12px;cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;position:relative}
+.task-item:active{transform:scale(.98);opacity:.85}
+.task-item.done{background:rgba(62,207,142,.04);border-color:rgba(62,207,142,.2)}
+.task-item.is-mock{background:rgba(245,200,66,.04);border-color:rgba(245,200,66,.2)}
+.task-item.is-sect{border-color:rgba(255,255,255,.08)}
+.task-checkbox{width:20px;height:20px;border-radius:5px;flex-shrink:0;margin-top:1px;border:1.5px solid var(--border2);background:transparent;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.task-checkbox.done{background:var(--en);border-color:var(--en)}
+.task-check-icon{color:#000;font-size:.7rem;font-weight:900;display:none}
+.task-checkbox.done .task-check-icon{display:block}
+.task-text{font-size:.82rem;line-height:1.45;color:var(--text);transition:color .15s}
+.task-item.done .task-text{color:var(--muted);text-decoration:line-through}
+.task-tag{font-size:.52rem;letter-spacing:.08em;font-family:'JetBrains Mono',monospace;margin-top:3px;font-weight:600}
+.task-edit-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);opacity:0;width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:var(--border);font-size:.75rem;transition:opacity .15s;cursor:pointer}
+.task-item:hover .task-edit-btn{opacity:1}
+
+/* Schedule */
+.sched-list{padding:10px 16px;display:flex;flex-direction:column;gap:5px}
+.sched-item{display:flex;gap:10px;align-items:flex-start;border-radius:8px;padding:9px 11px;border:1px solid var(--border)}
+.sched-time{font-family:'JetBrains Mono',monospace;font-size:.65rem;min-width:70px;flex-shrink:0;margin-top:1px}
+.sched-act{font-size:.78rem;line-height:1.4;color:#b0b0cc}
+
+/* Notes */
+.notes-area{width:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:.82rem;line-height:1.6;color:var(--text);resize:none;min-height:120px;margin-top:8px}
+.notes-area::placeholder{color:var(--muted)}
+.notes-area:focus{border-color:var(--muted2);outline:none}
+
+/* Mock score input */
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.score-field{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.score-label{font-size:.6rem;color:var(--muted);font-family:'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.score-input{background:transparent;border:none;font-size:1.1rem;font-weight:700;color:var(--text);width:100%;font-family:'JetBrains Mono',monospace}
+.score-input::placeholder{color:var(--muted2)}
+.score-input::-webkit-outer-spin-button,.score-input::-webkit-inner-spin-button{-webkit-appearance:none}
+
+/* Edit modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.modal-overlay.hidden{display:none}
+.modal-sheet{background:var(--surface);border-radius:20px 20px 0 0;padding:0;width:100%;max-width:480px;animation:slideUp .25s ease}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:36px;height:3px;background:var(--border2);border-radius:2px;margin:10px auto 0}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 10px}
+.modal-title{font-size:.9rem;font-weight:600}
+.modal-close{font-size:1.2rem;color:var(--muted);cursor:pointer;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:var(--card)}
+.modal-body{padding:0 18px calc(20px + var(--safe-bottom))}
+.edit-input{width:100%;background:var(--card);border:1px solid var(--border2);border-radius:10px;padding:12px;font-size:.85rem;color:var(--text);resize:none;line-height:1.5}
+.edit-input:focus{border-color:var(--muted);outline:none}
+.modal-actions{display:flex;gap:8px;margin-top:12px}
+.btn-primary{flex:1;padding:12px;background:var(--cm);color:#000;border-radius:10px;font-weight:700;font-size:.85rem;cursor:pointer;border:none}
+.btn-secondary{flex:1;padding:12px;background:var(--card);color:var(--muted);border-radius:10px;font-weight:600;font-size:.85rem;cursor:pointer;border:1px solid var(--border2)}
+.btn-danger{padding:12px 16px;background:rgba(239,68,68,.15);color:var(--danger);border-radius:10px;font-weight:600;font-size:.85rem;cursor:pointer;border:1px solid rgba(239,68,68,.25)}
+
+/* All Days screen */
+.all-header{padding:14px 16px 10px;background:var(--surface);border-bottom:1px solid var(--border)}
+.phase-filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.phase-filters::-webkit-scrollbar{display:none}
+.filter-btn{flex:0 0 auto;padding:5px 12px;border-radius:20px;font-size:.65rem;font-weight:700;letter-spacing:.05em;border:1px solid var(--border2);color:var(--muted);cursor:pointer;text-transform:uppercase;transition:all .15s;background:var(--card)}
+.filter-btn.active{color:#000}
+.day-row{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 12px;cursor:pointer;transition:all .12s;-webkit-tap-highlight-color:transparent;margin:0 16px 5px}
+.day-row:active{transform:scale(.98)}
+.day-row.today{border-color:var(--cm)44}
+.day-date{min-width:84px}
+.day-date-main{font-size:.78rem;font-weight:600;color:var(--text)}
+.day-date-sub{font-size:.55rem;font-family:'JetBrains Mono',monospace;margin-top:1px}
+.day-badge{font-size:.5rem;font-weight:700;padding:1px 5px;border-radius:3px;font-family:'JetBrains Mono',monospace;flex-shrink:0}
+
+/* Stats screen */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.04em;line-height:1}
+.stat-label{font-size:.65rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.streak-fire{font-size:1.4rem}
+.mock-log-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px;margin:0 16px 8px}
+.mock-log-date{font-size:.7rem;font-weight:600;color:var(--text)}
+.mock-log-scores{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.mock-score-chip{font-size:.65rem;padding:2px 8px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-weight:600}
+
+/* Settings screen */
+.settings-section{padding:14px 16px 4px}
+.settings-title{font-size:.6rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:8px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:13px 14px;margin-bottom:6px}
+.setting-left{display:flex;flex-direction:column;gap:3px}
+.setting-label{font-size:.84rem;font-weight:500}
+.setting-desc{font-size:.7rem;color:var(--muted)}
+.toggle{width:44px;height:26px;background:var(--border2);border-radius:13px;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
+.toggle.on{background:var(--en)}
+.toggle-dot{position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:transform .2s;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.toggle.on .toggle-dot{transform:translateX(18px)}
+.setting-arrow{color:var(--muted);font-size:.9rem}
+.danger-btn{width:calc(100% - 32px);margin:0 16px;padding:13px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);border-radius:10px;color:var(--danger);font-weight:600;font-size:.85rem;cursor:pointer;text-align:center}
+
+/* Toast */
+#toast{position:fixed;bottom:calc(75px + var(--safe-bottom));left:50%;transform:translateX(-50%) translateY(20px);background:var(--surface);border:1px solid var(--border2);border-radius:20px;padding:8px 16px;font-size:.78rem;font-weight:500;color:var(--text);z-index:500;opacity:0;transition:all .3s;white-space:nowrap;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fadeUp .2s ease}
+@keyframes checkPop{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+.check-pop{animation:checkPop .2s ease}
+
+/* Jump nav */
+.jump-nav{padding:10px 16px;display:flex;align-items:center;justify-content:space-between;background:var(--bg)}
+.jump-btn{width:40px;height:40px;border-radius:10px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;color:var(--text);-webkit-tap-highlight-color:transparent}
+.jump-btn:active{opacity:.7}
+.jump-today-btn{padding:8px 16px;border-radius:10px;background:var(--card);border:1px solid var(--border);font-size:.7rem;font-weight:600;color:var(--cm);cursor:pointer;font-family:'JetBrains Mono',monospace;letter-spacing:.04em}
+
+/* Section header */
+.sec-header{display:flex;align-items:center;gap:10px;padding:12px 16px 4px}
+.sec-header-icon{font-size:1.3rem}
+.sec-header-title{font-size:.9rem;font-weight:700}
+.sec-header-count{font-size:.65rem;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-left:auto}
+
+/* Countdown widget */
+.countdown-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:12px;overflow:hidden;margin:14px 16px 0}
+.countdown-cell{background:var(--card);padding:12px 8px;text-align:center}
+.countdown-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;line-height:1}
+.countdown-label{font-size:.55rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-logo">SBI PO</div>
+  <div class="splash-sub">2026 · 74-DAY PLAN</div>
+  <div class="splash-bar-wrap"><div class="splash-bar"></div></div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay hidden" id="edit-modal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Edit Task</div>
+      <div class="modal-close" id="modal-close">✕</div>
+    </div>
+    <div class="modal-body">
+      <textarea class="edit-input" id="edit-input" rows="3" placeholder="Edit task text..."></textarea>
+      <div class="modal-actions">
+        <button class="btn-danger" id="edit-reset">Reset</button>
+        <button class="btn-secondary" id="edit-cancel">Cancel</button>
+        <button class="btn-primary" id="edit-save">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="screens">
+  <!-- TODAY -->
+  <div class="screen" id="screen-today"></div>
+  <!-- ALL DAYS -->
+  <div class="screen hidden" id="screen-all"></div>
+  <!-- STATS -->
+  <div class="screen hidden" id="screen-stats"></div>
+  <!-- SETTINGS -->
+  <div class="screen hidden" id="screen-settings"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div id="bottom-nav">
+  <div class="nav-item active" data-screen="today">
+    <div class="nav-icon">📅</div>
+    <div class="nav-label">Today</div>
+    <div class="nav-dot"></div>
+  </div>
+  <div class="nav-item" data-screen="all">
+    <div class="nav-icon">📋</div>
+    <div class="nav-label">All Days</div>
+    <div class="nav-dot"></div>
+  </div>
+  <div class="nav-item" data-screen="stats">
+    <div class="nav-icon">📈</div>
+    <div class="nav-label">Stats</div>
+    <div class="nav-dot"></div>
+  </div>
+  <div class="nav-item" data-screen="settings">
+    <div class="nav-icon">⚙️</div>
+    <div class="nav-label">Settings</div>
+    <div class="nav-dot"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════════════
+const SECTIONS=[
+  {key:"quant",label:"Quant",icon:"📊",color:"#3d8ef8",bg:"rgba(61,142,248,0.10)"},
+  {key:"reasoning",label:"Reasoning",icon:"🧩",color:"#a855f7",bg:"rgba(168,85,247,0.10)"},
+  {key:"english",label:"English",icon:"📝",color:"#3ecf8e",bg:"rgba(62,207,142,0.10)"},
+  {key:"ga",label:"GA",icon:"🌐",color:"#f87171",bg:"rgba(248,113,113,0.10)"},
+  {key:"common",label:"Common",icon:"⚡",color:"#f5c842",bg:"rgba(245,200,66,0.10)"},
+];
+const PC={
+  1:{border:"#3d8ef8",text:"#7ab8ff",bg:"rgba(61,142,248,0.1)",label:"Syllabus Phase"},
+  2:{border:"#a855f7",text:"#c084fc",bg:"rgba(168,85,247,0.1)",label:"Mains Focus"},
+  3:{border:"#f5c842",text:"#fcd34d",bg:"rgba(245,200,66,0.1)",label:"Mock Marathon"},
+};
+const TAG={
+  study:{color:"#7ab8ff",label:"STUDY"},
+  sectional:{color:"#a855f7",label:"SECTIONAL"},
+  mock:{color:"#f5c842",label:"MOCK"},
+  analysis:{color:"#94a3b8",label:"ANALYSIS"},
+  review:{color:"#6b7280",label:"REVIEW"},
+  desc:{color:"#fb923c",label:"DESC"},
+  "ga-task":{color:"#f87171",label:"GA"},
+};
+
+function mk(s,t,g){return{section:s,text:t,tag:g};}
+
+function buildDay(q,r,e,g,mock,phase,isExam,isRest){
+  if(isExam) return{
+    quant:[mk("quant","Attempt Quant — track time strictly","mock"),mk("quant","Max 20 min on Quant, move on if stuck","review")],
+    reasoning:[mk("reasoning","Attempt Reasoning — puzzles first","mock"),mk("reasoning","Don't spend >2 min on any single puzzle","review")],
+    english:[mk("english","Attempt English — RC first","mock"),mk("english","No blank attempts","review")],
+    ga:[mk("ga","Carry admit card + photo ID","ga-task"),mk("ga","Reach exam centre 30 min early","ga-task")],
+    common:[mk("common","Wake up fresh — light breakfast","review"),mk("common","Trust your 74 days of work 💪","review")],
+  };
+  if(isRest) return{
+    quant:[mk("quant","Light: Glance formula/shortcut notes (20 min)","review")],
+    reasoning:[mk("reasoning","Light: Skim puzzle types list (10 min)","review")],
+    english:[mk("english","Light: Read 1 RC passage (no pressure)","review")],
+    ga:[mk("ga","GA capsule — light skim only (20 min)","ga-task")],
+    common:[mk("common","Sleep early — 10 PM","review"),mk("common","No screens after 8 PM","review")],
+  };
+  const t={quant:[],reasoning:[],english:[],ga:[],common:[]};
+  t.quant.push(mk("quant",`Study: ${q} — concepts + shortcuts (90 min)`,"study"));
+  t.quant.push(mk("quant",`Practice: ${q} — 40 Qs (timed, 35 min)`,"study"));
+  t.quant.push(mk("quant","Sectional Test — Quant (35 Qs, 30 min strict)","sectional"));
+  t.quant.push(mk("quant","Analyse Quant sectional — note every wrong answer","analysis"));
+  if(mock) t.quant.push(mk("quant","Mock review — Quant section analysis","analysis"));
+  t.reasoning.push(mk("reasoning",`Study: ${r} — concepts + patterns (90 min)`,"study"));
+  t.reasoning.push(mk("reasoning",`Practice: ${r} — 30 Qs (timed, 30 min)`,"study"));
+  t.reasoning.push(mk("reasoning","Sectional Test — Reasoning (35 Qs, 30 min strict)","sectional"));
+  t.reasoning.push(mk("reasoning","Analyse Reasoning sectional — note error patterns","analysis"));
+  if(mock) t.reasoning.push(mk("reasoning","Mock review — Reasoning section analysis","analysis"));
+  t.english.push(mk("english",`Study: ${e} — rules + examples (60 min)`,"study"));
+  t.english.push(mk("english",`Practice: ${e} — 30 Qs (timed, 25 min)`,"study"));
+  t.english.push(mk("english","Sectional Test — English (30 Qs, 25 min strict)","sectional"));
+  t.english.push(mk("english","Analyse English sectional — vocab + grammar gaps","analysis"));
+  if(mock) t.english.push(mk("english","Mock review — English section analysis","analysis"));
+  if(phase>=2){
+    t.english.push(mk("english","Descriptive: Write 1 Essay (25 min timed)","desc"));
+    t.english.push(mk("english","Descriptive: Write 1 Letter (15 min timed)","desc"));
+  }
+  t.ga.push(mk("ga","Current Affairs / News — 30 min (morning)","ga-task"));
+  t.ga.push(mk("ga",`GA Study: ${g} (45 min)`,"ga-task"));
+  t.ga.push(mk("ga","GA Sectional — 25 Qs (20 min)","sectional"));
+  t.ga.push(mk("ga","Update GA capsule notes","review"));
+  if(mock){
+    t.common.push(mk("common","FULL PRELIMS MOCK — 60 min (exam conditions)","mock"));
+    t.common.push(mk("common","Mock score log — record section-wise marks","analysis"));
+    t.common.push(mk("common","Weak topic drill from mock — 60 min","study"));
+  }
+  t.common.push(mk("common","Warm-up: 20 mixed Qs across subjects (15 min)","review"));
+  t.common.push(mk("common",phase>=2?"Formula + shortcut notes — 15 min review":"Make formula/shortcut notes (15 min)","review"));
+  t.common.push(mk("common","Error log update — all subjects","review"));
+  t.common.push(mk("common","Plan tomorrow — mark weak topics to revisit","review"));
+  return t;
+}
+
+function buildSchedule(raw){
+  if(raw.isExam) return[{time:"6:00 AM",act:"Wake up — light breakfast",s:null},{time:"7:30 AM",act:"Leave for exam centre",s:null},{time:"EXAM",act:"SBI PO Prelims — 60 min",s:"common"},{time:"After",act:"Rest. You did it.",s:null}];
+  if(raw.isRest) return[{time:"8:00 AM",act:"Wake up (no alarm stress)",s:null},{time:"9:00 AM",act:"Light: Formula notes glance",s:"quant"},{time:"4:00 PM",act:"Light: GA capsule skim",s:"ga"},{time:"10:00 PM",act:"Sleep early",s:null}];
+  if(raw.mock) return[
+    {time:"6:00 AM",act:"GA / Current Affairs (30 min)",s:"ga"},
+    {time:"6:30 AM",act:"Warm-up: 20 mixed Qs (15 min)",s:"common"},
+    {time:"6:45 AM",act:`Quant Study — ${raw.q} (90 min)`,s:"quant"},
+    {time:"8:15 AM",act:"Quant Sectional Test (35 Qs, 30 min)",s:"quant"},
+    {time:"8:45 AM",act:"Quant Analysis + Error log (20 min)",s:"quant"},
+    {time:"9:05 AM",act:`Reasoning Study — ${raw.r} (90 min)`,s:"reasoning"},
+    {time:"10:35 AM",act:"Reasoning Sectional (35 Qs, 30 min)",s:"reasoning"},
+    {time:"11:05 AM",act:"Reasoning Analysis (20 min)",s:"reasoning"},
+    {time:"11:25 AM",act:"Break + Lunch (30 min)",s:"common"},
+    {time:"11:55 AM",act:`English Study — ${raw.e} (60 min)`,s:"english"},
+    {time:"12:55 PM",act:"English Sectional (30 Qs, 25 min)",s:"english"},
+    {time:"1:20 PM",act:"English Analysis (15 min)",s:"english"},
+    {time:"1:35 PM",act:`GA Study — ${raw.g} (45 min)`,s:"ga"},
+    {time:"2:20 PM",act:"GA Sectional (25 Qs, 20 min)",s:"ga"},
+    {time:"2:40 PM",act:"Break (20 min)",s:"common"},
+    {time:"3:00 PM",act:"FULL MOCK — 60 min (exam conditions)",s:"common"},
+    {time:"4:00 PM",act:"Mock Analysis — all sections (60 min)",s:"common"},
+    {time:"5:00 PM",act:"Weak topic drill from mock (60 min)",s:"common"},
+    {time:"6:00 PM",act:"Break (20 min)",s:"common"},
+    {time:"6:20 PM",act:raw.phase>=2?"Descriptive — Essay + Letter (40 min)":"Formula/shortcut notes (30 min)",s:raw.phase>=2?"english":"common"},
+    {time:"7:00 PM",act:"Error log + plan tomorrow (20 min)",s:"common"},
+    {time:"7:20 PM",act:"Done ✓ — 10 hrs complete",s:"common"},
+  ];
+  return[
+    {time:"6:00 AM",act:"GA / Current Affairs (30 min)",s:"ga"},
+    {time:"6:30 AM",act:"Warm-up: 20 mixed Qs (15 min)",s:"common"},
+    {time:"6:45 AM",act:`Quant Study — ${raw.q} (2 hrs)`,s:"quant"},
+    {time:"8:45 AM",act:"Quant Sectional Test (35 Qs, 30 min)",s:"quant"},
+    {time:"9:15 AM",act:"Quant Analysis + Error log (20 min)",s:"quant"},
+    {time:"9:35 AM",act:`Reasoning Study — ${raw.r} (2 hrs)`,s:"reasoning"},
+    {time:"11:35 AM",act:"Reasoning Sectional (35 Qs, 30 min)",s:"reasoning"},
+    {time:"12:05 PM",act:"Reasoning Analysis (20 min)",s:"reasoning"},
+    {time:"12:25 PM",act:"Break + Lunch (30 min)",s:"common"},
+    {time:"12:55 PM",act:`English Study — ${raw.e} (90 min)`,s:"english"},
+    {time:"2:25 PM",act:"English Sectional (30 Qs, 25 min)",s:"english"},
+    {time:"2:50 PM",act:"English Analysis (15 min)",s:"english"},
+    {time:"3:05 PM",act:`GA Study — ${raw.g} (45 min)`,s:"ga"},
+    {time:"3:50 PM",act:"GA Sectional (25 Qs, 20 min)",s:"ga"},
+    {time:"4:10 PM",act:"Break (20 min)",s:"common"},
+    {time:"4:30 PM",act:"Mixed practice — 50 Qs all subjects (60 min)",s:"common"},
+    {time:"5:30 PM",act:"Weak topic drill — today's weakest (60 min)",s:"common"},
+    {time:"6:30 PM",act:"Break (15 min)",s:"common"},
+    {time:"6:45 PM",act:raw.phase>=2?"Descriptive — Essay + Letter (40 min)":"Formula/shortcut notes (30 min)",s:raw.phase>=2?"english":"common"},
+    {time:"7:25 PM",act:"Revision sprint — all subjects (20 min)",s:"common"},
+    {time:"7:45 PM",act:"Error log + plan tomorrow (20 min)",s:"common"},
+    {time:"8:05 PM",act:"Done ✓ — 10 hrs complete",s:"common"},
+  ];
+}
+
+const RAW=[
+  {q:"Percentages",r:"Direction Sense",e:"Vocabulary — 20 new words + usage",g:"RBI monetary policy tools (Repo, SLR, CRR)",mock:false,phase:1},
+  {q:"Profit & Loss",r:"Floor/Box Puzzles",e:"Cloze Test",g:"Govt schemes — PM Jan Dhan, MUDRA",mock:false,phase:1},
+  {q:"Discount + Marked Price",r:"Mixed Puzzles (linear + circular)",e:"Para Jumbles",g:"Awards & appointments (last month)",mock:false,phase:1},
+  {q:"Ratio & Proportion",r:"Syllogism (all cases)",e:"Sentence Completion",g:"Static GK — Indian banks HQ + taglines (15)",mock:false,phase:1},
+  {q:"Averages",r:"Inequalities (coded + direct)",e:"Fill in the Blanks (double)",g:"Economy news digest",mock:true,phase:1},
+  {q:"Age Problems",r:"Coding-Decoding (all types)",e:"Sentence Rearrangement",g:"Capitals + currencies (15 countries)",mock:false,phase:1},
+  {q:"Simple Interest",r:"Order & Ranking",e:"Idioms & Phrases (20)",g:"Sports news + recent tournaments",mock:false,phase:1},
+  {q:"Compound Interest",r:"Alphanumeric Series",e:"Word Usage / Odd one out",g:"National appointments (last 2 months)",mock:false,phase:1},
+  {q:"Time & Work",r:"Data Sufficiency",e:"RC — inference based Qs",g:"International summits + agreements",mock:false,phase:1},
+  {q:"Speed, Distance & Time",r:"Input-Output Machine",e:"Para Summary",g:"Budget highlights (key figures)",mock:false,phase:1},
+  {q:"Mixtures & Alligations",r:"Blood Relations (complex)",e:"Error Spotting (advanced)",g:"Banking terms glossary (15 terms)",mock:false,phase:1},
+  {q:"Partnership",r:"Syllogism (advanced)",e:"Double Fillers (30 Qs)",g:"Revision — all GA so far",mock:true,phase:1},
+  {q:"Revision W1+W2 — 60 Qs mixed",r:"Puzzle marathon (4 sets)",e:"RC + Vocab combo (2 passages)",g:"RBI policy revision",mock:false,phase:1},
+  {q:"Mensuration basics (2D)",r:"Mixed difficult puzzles",e:"Cloze + Para Jumbles",g:"Govt schemes revision",mock:false,phase:1},
+  {q:"Number Series (pattern finding)",r:"Coded Inequalities",e:"Sentence Improvement",g:"Capitals + currencies (15 more)",mock:false,phase:1},
+  {q:"Quadratic Equations",r:"Input-Output (hard)",e:"Long RC passage (Mains level)",g:"Awards — Nobel, Padma, sports",mock:false,phase:1},
+  {q:"DI — Bar Graph + Line Graph",r:"Scheduling Puzzle",e:"Summary writing",g:"National news digest (last month)",mock:false,phase:1},
+  {q:"DI — Table + Pie Chart",r:"Floor+Box+Circular combo puzzle",e:"Word swap + phrase replacement",g:"International news digest",mock:false,phase:1},
+  {q:"DI — Caselet DI",r:"Critical Reasoning intro",e:"RC Mains-level (long passage)",g:"Economy + banking news",mock:true,phase:1},
+  {q:"Phase 1 full revision — 50 Qs",r:"Phase 1 full revision — 40 Qs",e:"Phase 1 full revision — 30 Qs",g:"GA capsule — full revision",mock:false,phase:1},
+  {q:"DI — all types deep dive (4 sets)",r:"Complex Multi-variable Puzzles",e:"Long RC + inference Qs",g:"Financial institutions (IMF, World Bank, ADB)",mock:false,phase:2},
+  {q:"Probability (basic to adv)",r:"Critical Reasoning — assumptions",e:"Connectors + sentence fillers",g:"Types of bank accounts + NBFC",mock:false,phase:2},
+  {q:"Permutation & Combination",r:"Statement-Conclusion",e:"Match the column + word usage",g:"Monetary policy — deep revision",mock:false,phase:2},
+  {q:"P&C + Probability mixed (40 Qs)",r:"Course of Action",e:"RC — 3 long passages (timed)",g:"Govt schemes (PMAY, Skill India, Startup India)",mock:false,phase:2},
+  {q:"Mensuration 2D + 3D",r:"Verbal Reasoning",e:"Long RC + inference + summary",g:"Sports events + India's performance",mock:true,phase:2},
+  {q:"DI — Mixed (3 sets)",r:"Data Sufficiency (Mains)",e:"Double fillers + word usage (Mains)",g:"RBI annual report highlights",mock:false,phase:2},
+  {q:"Advanced Number Series",r:"Machine Input-Output (hard)",e:"Sentence rearrangement (Mains)",g:"Budget 2026 key numbers",mock:false,phase:2},
+  {q:"Quadratic (Mains level, 40 Qs)",r:"Scheduling (hard, timed)",e:"RC Mains — critical reasoning type",g:"Awards — Bharat Ratna, national awards",mock:true,phase:2},
+  {q:"DI Caselet — deep (3 sets)",r:"Blood Relation + Puzzle combo",e:"Para summary (3 passages)",g:"International appointments",mock:false,phase:2},
+  {q:"Mixed Mains DI (3 sets)",r:"Coded blood relation",e:"Error spotting Mains (40 Qs)",g:"Economy news last 3 months",mock:false,phase:2},
+  {q:"Arithmetic revision (all Prelims topics, 50 Qs)",r:"Critical Reasoning (hard, 30 Qs)",e:"RC + vocabulary combined",g:"National GK — capitals, rivers, parks",mock:true,phase:2},
+  {q:"DI speed drill (4 sets, timed)",r:"Verbal + Analytical combined",e:"Long RC — 2 passages (Mains)",g:"Banking awareness — credit policy, NEFT/RTGS",mock:false,phase:2},
+  {q:"Probability + P&C revision (30 Qs)",r:"Puzzle marathon Mains (3 hard)",e:"Sentence improvement + connectors",g:"Static GK — important HQs (25)",mock:false,phase:2},
+  {q:"Full Mains-level Quant section (45 min)",r:"Full Mains-level Reasoning (45 min)",e:"Full Mains-level English (40 min)",g:"Current affairs GA section (full)",mock:true,phase:2},
+  {q:"DI revision — 2 sets",r:"Statement-Assumption revision",e:"Formal Letter — 2 attempts (timed)",g:"Economy news digest",mock:false,phase:2},
+  {q:"Arithmetic weak topics drill",r:"CR full revision (25 Qs)",e:"Essay — economy topic (25 min timed)",g:"Banking + RBI revision",mock:false,phase:2},
+  {q:"Mixed DI (Mains, 3 sets timed)",r:"Mixed Mains Reasoning (40 Qs)",e:"RC — 3 passages + summary",g:"Current affairs full capsule",mock:true,phase:2},
+  {q:"DI Caselet + Table mixed",r:"Puzzle + CR combo (timed)",e:"Match the column + para jumbles (Mains)",g:"Govt schemes final list",mock:false,phase:2},
+  {q:"Quant all weak topics — 60 Qs",r:"Puzzle final drill (2 sets)",e:"Full Mains English section (timed)",g:"Static GK — HQs + currencies final",mock:false,phase:2},
+  {q:"Mains DI — 3 sets + Caselet",r:"CR + Verbal + Scheduling combo",e:"Essay + Letter together (40 min timed)",g:"Full GA mock section (25 Qs)",mock:true,phase:2},
+  {q:"Pending Quant topics drill",r:"Pending Reasoning topics drill",e:"Pending English topics drill",g:"Revision — Govt schemes + RBI",mock:false,phase:2},
+  {q:"Quant full revision — 60 Qs",r:"Reasoning full revision — 50 Qs",e:"English full revision — 40 Qs",g:"Current affairs last 3 months capsule",mock:false,phase:2},
+  {q:"SYLLABUS COMPLETE — Quant revision",r:"SYLLABUS COMPLETE — Reasoning revision",e:"SYLLABUS COMPLETE — English revision",g:"SYLLABUS COMPLETE — GA full capsule",mock:true,phase:2},
+  {q:"Phase 2 all weak topics — 50 Qs",r:"Error log weak Reasoning — 30 Qs",e:"Error log weak English — 30 Qs",g:"GA mock + capsule review",mock:false,phase:2},
+  {q:"DI — 3 sets timed",r:"Complex Puzzles (2 sets, timed)",e:"RC — 2 Mains passages",g:"Daily news + banking update",mock:true,phase:3},
+  {q:"Arithmetic speed drill — 40 Qs",r:"CR — 20 Qs timed",e:"Essay + Letter (timed)",g:"Capsule read — economy + RBI",mock:false,phase:3},
+  {q:"DI + Arithmetic combo — 50 Qs",r:"Puzzle + Syllogism drill",e:"RC + Error Spotting (Mains)",g:"Daily news + appointments",mock:true,phase:3},
+  {q:"P&C + Probability drill",r:"Scheduling + Blood relation combo",e:"Para summary + connectors",g:"Sports + awards revision",mock:false,phase:3},
+  {q:"DI — Caselet + Table (timed)",r:"CR + Verbal Reasoning combo",e:"Sentence improvement (Mains)",g:"Banking terms revision",mock:true,phase:3},
+  {q:"Number Series + Quadratic drill",r:"Multi-var Puzzle marathon",e:"RC — 3 long passages",g:"Govt schemes revision",mock:false,phase:3},
+  {q:"Full Mains Quant section (45 min)",r:"Full Mains Reasoning section (45 min)",e:"Full Mains English section (40 min)",g:"Full GA mock section",mock:true,phase:3},
+  {q:"DI speed — 4 sets (timed)",r:"Puzzle — 3 hard sets",e:"RC Mains + summary",g:"Daily news + economy",mock:true,phase:3},
+  {q:"Arithmetic revision — 50 Qs",r:"CR full — 25 Qs timed",e:"Essay + Letter timed",g:"Static GK final — HQs, currencies",mock:false,phase:3},
+  {q:"DI mixed — 3 sets",r:"Scheduling + Floor puzzle combo",e:"Error spotting + word usage",g:"Current affairs capsule",mock:true,phase:3},
+  {q:"P&C + Probability + Mensuration",r:"Blood relation + puzzle combo",e:"RC + inference (3 passages)",g:"Banking awareness revision",mock:false,phase:3},
+  {q:"Number Series + Quadratic",r:"Coded inequality + Syllogism",e:"Sentence fillers + connectors",g:"Daily news + RBI update",mock:true,phase:3},
+  {q:"Weak Quant topics — 60 Qs",r:"Weak Reasoning topics — 40 Qs",e:"Weak English topics — 40 Qs",g:"Economy + budget revision",mock:false,phase:3},
+  {q:"Full Mains Quant (45 min)",r:"Full Mains Reasoning (45 min)",e:"Full Mains English (40 min)",g:"Full GA mock",mock:true,phase:3},
+  {q:"DI — all types (4 sets, speed)",r:"Hard puzzle marathon (3 sets)",e:"RC — 3 passages + essay",g:"Daily news + economy",mock:true,phase:3},
+  {q:"Arithmetic — 60 Qs (all topics)",r:"CR + Verbal combo (30 Qs)",e:"Letter + word usage",g:"Sports + awards",mock:false,phase:3},
+  {q:"DI Caselet deep drill",r:"Scheduling hard (2 sets)",e:"RC Mains (3 passages)",g:"National + international GK",mock:true,phase:3},
+  {q:"P&C + Probability — 40 Qs",r:"Multi-variable Puzzle — 2 sets",e:"Para summary + connectors",g:"Banking current affairs",mock:false,phase:3},
+  {q:"Quadratic + Number Series — 50 Qs",r:"CR full — 30 Qs",e:"Full Mains English (40 min)",g:"Full GA capsule revision",mock:true,phase:3},
+  {q:"Weak areas drill — 50 Qs",r:"Weak areas drill — 40 Qs",e:"Weak areas drill — 30 Qs",g:"Govt schemes + RBI final",mock:false,phase:3},
+  {q:"Full Mains Quant (45 min)",r:"Full Mains Reasoning (45 min)",e:"Full Mains English + Descriptive",g:"Full GA mock section",mock:true,phase:3},
+  {q:"DI — 3 sets (maintain speed)",r:"Puzzle + CR (maintain)",e:"RC + Essay (maintain)",g:"Daily news + capsule",mock:true,phase:3},
+  {q:"Arithmetic light drill — 40 Qs",r:"Puzzles light — 2 sets",e:"Letter + RC (light)",g:"Banking + RBI final notes",mock:false,phase:3},
+  {q:"DI mixed light (2 sets)",r:"CR + Scheduling (light)",e:"Error spotting + word usage",g:"Static GK final read",mock:true,phase:3},
+  {q:"Formula notes — full read (30 min)",r:"Puzzle types checklist — read",e:"Grammar rules — final read",g:"Capsule final read",mock:false,phase:3},
+  {q:"Number Series + Quadratic (light)",r:"Syllogism + Inequality (light)",e:"Para jumbles + fillers (light)",g:"Current affairs final",mock:true,phase:3},
+  {q:"Error log review — Quant patterns",r:"Error log review — Reasoning patterns",e:"Error log review — English patterns",g:"GA weak areas — final",mock:false,phase:3},
+  {q:"Light: Glance weak Quant notes",r:"Light: Glance weak Reasoning notes",e:"Light: 1 RC passage + 1 essay read",g:"GA capsule — final skim",mock:false,phase:3},
+  {q:"Formula/shortcut notes final read",r:"Puzzle strategy notes — skim",e:"RC approach notes — skim",g:"Banking + current affairs capsule — final",mock:false,phase:3},
+  {isRest:true,q:"",r:"",e:"",g:"",mock:false,phase:3},
+  {isExam:true,q:"",r:"",e:"",g:"",mock:false,phase:3},
+];
+
+function generateDays(){
+  const start=new Date(2026,4,19);
+  return RAW.map((raw,idx)=>{
+    const date=new Date(start);
+    date.setDate(start.getDate()+idx);
+    const dateStr=date.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+    const wn=Math.floor(idx/7)+1,dw=(idx%7)+1;
+    return{
+      idx,date,dateStr,phase:raw.phase,
+      label:`W${wn}·D${dw}`,
+      hasMock:!!raw.mock,isExam:!!raw.isExam,isRest:!!raw.isRest,
+      tasks:buildDay(raw.q,raw.r,raw.e,raw.g,raw.mock,raw.phase,raw.isExam,raw.isRest),
+      schedule:buildSchedule(raw),
+    };
+  });
+}
+const ALL_DAYS=generateDays();
+
+// ═══════════════════════════════════════════════════════════════════
+// STATE & PERSISTENCE
+// ═══════════════════════════════════════════════════════════════════
+let S={
+  checked:{},        // "di-sec-ti" -> bool
+  customTasks:{},    // "di-sec-ti" -> custom text
+  notes:{},          // "di" -> string
+  mockScores:{},     // "di" -> {quant,reasoning,english,ga,total}
+  selectedIdx:0,
+  activeTab:"quant",
+  activeFilter:"all",
+  notifications:false,
+  darkMode:true,
+};
+
+function save(){try{localStorage.setItem("sbipo26",JSON.stringify(S));}catch(e){}}
+function load(){
+  try{
+    const d=localStorage.getItem("sbipo26");
+    if(d) S=Object.assign(S,JSON.parse(d));
+  }catch(e){}
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════════════════
+function secDone(di,sec){
+  const tasks=ALL_DAYS[di].tasks[sec]||[];
+  return tasks.filter((_,ti)=>S.checked[`${di}-${sec}-${ti}`]).length;
+}
+function dayDone(di){return SECTIONS.reduce((s,sec)=>s+secDone(di,sec.key),0);}
+function dayTotal(di){return SECTIONS.reduce((s,sec)=>s+(ALL_DAYS[di].tasks[sec.key]?.length||0),0);}
+
+function taskText(di,sec,ti){
+  const k=`${di}-${sec}-${ti}`;
+  return S.customTasks[k]||ALL_DAYS[di].tasks[sec]?.[ti]?.text||"";
+}
+
+function calcStreak(){
+  let streak=0;
+  const today=new Date();
+  const start=new Date(2026,4,19);
+  const todayIdx=Math.floor((today-start)/86400000);
+  for(let i=Math.min(todayIdx,ALL_DAYS.length-1);i>=0;i--){
+    const done=dayDone(i),total=dayTotal(i);
+    if(total>0&&done===total) streak++;
+    else if(i<todayIdx) break;
+  }
+  return streak;
+}
+
+function daysToExam(){
+  const exam=new Date(2026,7,1);
+  const today=new Date();
+  return Math.max(0,Math.ceil((exam-today)/86400000));
+}
+
+function toast(msg,color="#f5c842"){
+  const t=document.getElementById("toast");
+  t.textContent=msg;
+  t.style.borderColor=color+"55";
+  t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),2200);
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════════════════
+let currentScreen="today";
+function switchScreen(name){
+  currentScreen=name;
+  document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));
+  document.getElementById(`screen-${name}`).classList.remove("hidden");
+  document.querySelectorAll(".nav-item").forEach(n=>{
+    n.classList.toggle("active",n.dataset.screen===name);
+  });
+  renderScreen(name);
+}
+
+document.querySelectorAll(".nav-item").forEach(n=>{
+  n.addEventListener("click",()=>switchScreen(n.dataset.screen));
+});
+
+// ═══════════════════════════════════════════════════════════════════
+// EDIT MODAL
+// ═══════════════════════════════════════════════════════════════════
+let editCtx=null;
+function openEdit(di,sec,ti){
+  editCtx={di,sec,ti};
+  const text=taskText(di,sec,ti);
+  document.getElementById("edit-input").value=text;
+  document.getElementById("modal-title").textContent="Edit Task";
+  document.getElementById("edit-modal").classList.remove("hidden");
+  setTimeout(()=>document.getElementById("edit-input").focus(),100);
+}
+function closeEdit(){
+  document.getElementById("edit-modal").classList.add("hidden");
+  editCtx=null;
+}
+document.getElementById("modal-close").onclick=closeEdit;
+document.getElementById("edit-cancel").onclick=closeEdit;
+document.getElementById("edit-modal").addEventListener("click",e=>{
+  if(e.target===document.getElementById("edit-modal")) closeEdit();
+});
+document.getElementById("edit-save").onclick=()=>{
+  if(!editCtx) return;
+  const {di,sec,ti}=editCtx;
+  const val=document.getElementById("edit-input").value.trim();
+  if(val) S.customTasks[`${di}-${sec}-${ti}`]=val;
+  save();
+  closeEdit();
+  renderScreen("today");
+  toast("Task updated ✓","#3ecf8e");
+};
+document.getElementById("edit-reset").onclick=()=>{
+  if(!editCtx) return;
+  delete S.customTasks[`${editCtx.di}-${editCtx.sec}-${editCtx.ti}`];
+  save();
+  closeEdit();
+  renderScreen("today");
+  toast("Reset to default","#f87171");
+};
+
+// ═══════════════════════════════════════════════════════════════════
+// RENDER TODAY
+// ═══════════════════════════════════════════════════════════════════
+function renderToday(){
+  const el=document.getElementById("screen-today");
+  const di=S.selectedIdx;
+  const day=ALL_DAYS[di];
+  const pc=PC[day.phase];
+  const dDone=dayDone(di),dTotal=dayTotal(di),dPct=dTotal?Math.round((dDone/dTotal)*100):0;
+  const daysLeft=daysToExam();
+
+  let html=`
+  <div class="app-header">
+    <div class="header-row">
+      <div>
+        <div class="header-title">SBI PO 2026</div>
+        <div class="header-sub">MAY 19 → AUG 1 · 74 DAYS · 10 HRS/DAY</div>
+      </div>
+      <div class="header-badge" style="background:${pc.bg};color:${pc.text};border:1px solid ${pc.border}33">Day ${di+1}/74</div>
+    </div>
+  </div>
+
+  <!-- Countdown -->
+  <div class="countdown-strip">
+    <div class="countdown-cell">
+      <div class="countdown-num" style="color:${pc.border}">${daysLeft}</div>
+      <div class="countdown-label">Days Left</div>
+    </div>
+    <div class="countdown-cell">
+      <div class="countdown-num" style="color:#3ecf8e">${calcStreak()}</div>
+      <div class="countdown-label">Day Streak</div>
+    </div>
+    <div class="countdown-cell">
+      <div class="countdown-num" style="color:#f5c842">${dPct}%</div>
+      <div class="countdown-label">Today Done</div>
+    </div>
+  </div>
+
+  <!-- Day Hero -->
+  <div class="day-hero">
+    <div class="jump-nav" style="padding:0 0 10px">
+      <button class="jump-btn" id="prev-day">‹</button>
+      <div style="text-align:center">
+        <div class="hero-date">${day.dateStr}</div>
+        <div class="hero-meta" style="justify-content:center">
+          <span class="phase-pill" style="background:${pc.bg};color:${pc.text};border:1px solid ${pc.border}33">${pc.label}</span>
+          ${day.hasMock?`<span class="mock-pill">⚡ MOCK DAY</span>`:""}
+          ${day.isExam?`<span class="exam-pill">★ EXAM DAY</span>`:""}
+        </div>
+      </div>
+      <button class="jump-btn" id="next-day">›</button>
+    </div>
+    <!-- Day progress -->
+    <div class="prog-wrap">
+      <div class="prog-row"><span>TODAY'S PROGRESS</span><span style="color:${pc.text}">${dDone}/${dTotal} tasks</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:${dPct}%;background:${dPct===100?"#3ecf8e":pc.border}"></div></div>
+    </div>
+  </div>
+
+  <!-- Section mini bars -->
+  <div class="mini-bars">
+    ${SECTIONS.map(sec=>{
+      const sd=secDone(di,sec.key),st=(day.tasks[sec.key]?.length||0),sp=st?Math.round((sd/st)*100):0;
+      return`<div class="mini-bar-row">
+        <div class="mini-bar-label" style="color:${S.activeTab===sec.key?sec.color:"#3a3a5a"}">${sec.icon} ${sec.label}</div>
+        <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${sp}%;background:${sp===100?"#3ecf8e":sec.color};opacity:${S.activeTab===sec.key?1:0.35}"></div></div>
+        <div class="mini-bar-count">${sd}/${st}</div>
+      </div>`;
+    }).join("")}
+  </div>
+
+  <!-- Section Tabs -->
+  <div class="sec-tabs">
+    ${[...SECTIONS,{key:"schedule",label:"Schedule",icon:"⏰",color:"#888"}].map(sec=>{
+      const isA=S.activeTab===sec.key;
+      const sd=sec.key!=="schedule"?secDone(di,sec.key):0;
+      const st=sec.key!=="schedule"?(day.tasks[sec.key]?.length||0):0;
+      return`<div class="sec-tab ${isA?"active":""}" data-tab="${sec.key}" style="color:${isA?sec.color:"#3a3a5a"}">
+        <span>${sec.icon} ${sec.label}</span>
+        ${sec.key!=="schedule"&&st>0?`<span class="sec-tab-count" style="color:${sd===st?"#3ecf8e":isA?sec.color:"#2a2a4a"}">${sd}/${st}</span>`:""}
+      </div>`;
+    }).join("")}
+  </div>
+
+  <!-- Content -->
+  <div id="tab-content" class="fu">`;
+
+  if(S.activeTab==="schedule"){
+    html+=`<div class="sched-list">`;
+    for(const slot of day.schedule){
+      const isMock=slot.act?.includes("MOCK")||slot.act?.includes("EXAM");
+      const secInfo=SECTIONS.find(s=>s.key===slot.s);
+      const sc=secInfo?secInfo.color:"#444";
+      const isDone=slot.act?.includes("Done ✓");
+      html+=`<div class="sched-item" style="background:${isMock?"rgba(245,200,66,0.06)":slot.s&&secInfo?secInfo.bg:"#0e0e1c"};border-color:${isMock?"rgba(245,200,66,.22)":slot.s?sc+"33":"#1e1e32"}">
+        <div class="sched-time" style="color:${isMock?"#fcd34d":slot.s?sc:"#3a3a5a"}">${slot.time}</div>
+        <div class="sched-act" style="color:${isMock?"#fcd34d":isDone?"#3ecf8e":slot.s?sc+"cc":"#7070a0"};font-weight:${isMock?"600":"400"}">${slot.act}</div>
+      </div>`;
+    }
+    html+=`</div>`;
+  } else {
+    const currentSec=SECTIONS.find(s=>s.key===S.activeTab)||SECTIONS[0];
+    const taskList=day.tasks[S.activeTab]||[];
+    html+=`<div class="sec-header">
+      <span class="sec-header-icon">${currentSec.icon}</span>
+      <span class="sec-header-title" style="color:${currentSec.color}">${currentSec.label} Tasks</span>
+      <span class="sec-header-count">${secDone(di,S.activeTab)}/${taskList.length} done</span>
+    </div>
+    <div class="task-list">`;
+
+    if(taskList.length===0){
+      html+=`<div style="padding:24px;text-align:center;color:#3a3a5a;font-size:.82rem">Rest day — no ${S.activeTab} tasks</div>`;
+    }
+    for(let ti=0;ti<taskList.length;ti++){
+      const task=taskList[ti];
+      const isDone=!!S.checked[`${di}-${S.activeTab}-${ti}`];
+      const tagStyle=TAG[task.tag]||TAG.review;
+      const isMock=task.tag==="mock";
+      const isSect=task.tag==="sectional";
+      const text=taskText(di,S.activeTab,ti);
+      const isCustom=!!S.customTasks[`${di}-${S.activeTab}-${ti}`];
+      html+=`<div class="task-item ${isDone?"done":""} ${isMock?"is-mock":""} ${isSect?"is-sect":""}"
+        style="border-color:${isDone?"rgba(62,207,142,.2)":isMock?"rgba(245,200,66,.22)":isSect?currentSec.color+"44":"#1e1e32"}"
+        data-di="${di}" data-sec="${S.activeTab}" data-ti="${ti}">
+        <div class="task-checkbox ${isDone?"done":""}" style="border-color:${isDone?"#3ecf8e":isMock?"#f5c842":isSect?currentSec.color:"#2a2a4a"}">
+          <span class="task-check-icon">✓</span>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div class="task-text" style="color:${isDone?"#444":isMock?"#fcd34d":isSect?currentSec.text:"#d0d0e8"};font-weight:${isMock||isSect?"600":"400"}">${text}</div>
+          <div class="task-tag" style="color:${isDone?"#2a3a2a":tagStyle.color}">${tagStyle.label}${isCustom?" · EDITED":""}</div>
+        </div>
+        <div class="task-edit-btn" data-edit-di="${di}" data-edit-sec="${S.activeTab}" data-edit-ti="${ti}">✏️</div>
+      </div>`;
+    }
+    html+=`</div>`;
+
+    // Notes section
+    const noteKey=`${di}`;
+    html+=`<div style="padding:0 16px 12px">
+      <div style="font-size:.62rem;color:#3a3a5a;letter-spacing:.1em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:6px">📓 Daily Notes</div>
+      <textarea class="notes-area" id="notes-ta" placeholder="Write your notes for today... mistakes, insights, plans">${S.notes[noteKey]||""}</textarea>
+    </div>`;
+
+    // Mock score section (only on mock days)
+    if(day.hasMock){
+      const ms=S.mockScores[di]||{};
+      html+=`<div style="padding:0 16px 16px">
+        <div style="font-size:.62rem;color:#3a3a5a;letter-spacing:.1em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:6px">📊 Mock Scores</div>
+        <div class="score-grid">
+          <div class="score-field"><div class="score-label" style="color:#3d8ef8">Quant</div><input class="score-input" type="number" id="sc-q" placeholder="—" value="${ms.quant||""}"></div>
+          <div class="score-field"><div class="score-label" style="color:#a855f7">Reasoning</div><input class="score-input" type="number" id="sc-r" placeholder="—" value="${ms.reasoning||""}"></div>
+          <div class="score-field"><div class="score-label" style="color:#3ecf8e">English</div><input class="score-input" type="number" id="sc-e" placeholder="—" value="${ms.english||""}"></div>
+          <div class="score-field"><div class="score-label" style="color:#f87171">GA</div><input class="score-input" type="number" id="sc-g" placeholder="—" value="${ms.ga||""}"></div>
+          <div class="score-field" style="grid-column:span 2"><div class="score-label" style="color:#f5c842">Total Score</div><input class="score-input" type="number" id="sc-t" placeholder="—" value="${ms.total||""}"></div>
+        </div>
+        <button id="save-scores" style="width:100%;margin-top:10px;padding:11px;background:rgba(245,200,66,.12);border:1px solid rgba(245,200,66,.25);border-radius:10px;color:#fcd34d;font-weight:700;font-size:.82rem;cursor:pointer">Save Mock Scores</button>
+      </div>`;
+    }
+  }
+
+  html+=`</div>`; // tab-content
+  el.innerHTML=html;
+
+  // Events
+  document.getElementById("prev-day")?.addEventListener("click",()=>{
+    if(S.selectedIdx>0){S.selectedIdx--;save();renderToday();}
+  });
+  document.getElementById("next-day")?.addEventListener("click",()=>{
+    if(S.selectedIdx<ALL_DAYS.length-1){S.selectedIdx++;save();renderToday();}
+  });
+
+  // Tab clicks
+  el.querySelectorAll(".sec-tab").forEach(tab=>{
+    tab.addEventListener("click",()=>{S.activeTab=tab.dataset.tab;renderToday();});
+  });
+
+  // Task clicks
+  el.querySelectorAll(".task-item").forEach(row=>{
+    row.addEventListener("click",(e)=>{
+      if(e.target.closest(".task-edit-btn")) return;
+      const {di:dii,sec,ti}=row.dataset;
+      const k=`${dii}-${sec}-${ti}`;
+      S.checked[k]=!S.checked[k];
+      save();
+      const wasDone=S.checked[k];
+      if(wasDone) toast("✓ Done!","#3ecf8e");
+      renderToday();
+    });
+  });
+
+  // Edit buttons
+  el.querySelectorAll(".task-edit-btn").forEach(btn=>{
+    btn.addEventListener("click",(e)=>{
+      e.stopPropagation();
+      openEdit(parseInt(btn.dataset.editDi),btn.dataset.editSec,parseInt(btn.dataset.editTi));
+    });
+  });
+
+  // Notes
+  document.getElementById("notes-ta")?.addEventListener("input",e=>{
+    S.notes[`${di}`]=e.target.value;
+    save();
+  });
+
+  // Mock scores
+  document.getElementById("save-scores")?.addEventListener("click",()=>{
+    S.mockScores[di]={
+      quant:document.getElementById("sc-q").value,
+      reasoning:document.getElementById("sc-r").value,
+      english:document.getElementById("sc-e").value,
+      ga:document.getElementById("sc-g").value,
+      total:document.getElementById("sc-t").value,
+    };
+    save();
+    toast("Scores saved ✓","#3ecf8e");
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// RENDER ALL DAYS
+// ═══════════════════════════════════════════════════════════════════
+function renderAll(){
+  const el=document.getElementById("screen-all");
+  const today=new Date(),start=new Date(2026,4,19);
+  const todayIdx=Math.floor((today-start)/86400000);
+  const filters=["all","1","2","3"];
+  const fLabels={"all":"All","1":"Syllabus","2":"Mains","3":"Mocks"};
+  const fColors={"all":"#f5c842","1":"#3d8ef8","2":"#a855f7","3":"#f5c842"};
+
+  let html=`<div class="all-header">
+    <div class="header-row">
+      <div><div class="header-title">All Days</div><div class="header-sub">74 DAYS · MAY 19 → AUG 1</div></div>
+    </div>
+    <div class="phase-filters" style="margin-top:10px">
+      ${filters.map(f=>`<button class="filter-btn ${S.activeFilter===f?"active":""}" data-filter="${f}"
+        style="${S.activeFilter===f?`background:${fColors[f]};color:#000;border-color:${fColors[f]}`:""}">
+        ${fLabels[f]}</button>`).join("")}
+    </div>
+  </div>
+  <div style="height:10px"></div>`;
+
+  const filtered=ALL_DAYS.filter(d=>S.activeFilter==="all"||String(d.phase)===S.activeFilter);
+  for(const d of filtered){
+    const dn=dayDone(d.idx),dt=dayTotal(d.idx),dp=dt?Math.round((dn/dt)*100):0;
+    const dpc=PC[d.phase];
+    const isToday=d.idx===todayIdx;
+    const isSel=d.idx===S.selectedIdx;
+    html+=`<div class="day-row ${isToday?"today":""}" data-di="${d.idx}"
+      style="background:${isSel?dpc.bg:"#131320"};border-color:${isSel?dpc.border+"55":isToday?"rgba(245,200,66,.25)":d.hasMock?dpc.border+"20":"#1e1e32"}">
+      <div class="day-date">
+        <div class="day-date-main">${d.dateStr}</div>
+        <div class="day-date-sub" style="color:${dpc.text}">${d.label} ${isToday?"· TODAY":""}</div>
+      </div>
+      <div style="flex:1">
+        <div class="prog-track" style="height:3px"><div class="prog-fill" style="width:${dp}%;background:${dp===100?"#3ecf8e":dpc.border}"></div></div>
+      </div>
+      <div style="font-size:.62rem;color:${dp===100?"#3ecf8e":"#3a3a5a"};font-family:'JetBrains Mono',monospace;min-width:28px;text-align:right">${dn}/${dt}</div>
+      ${d.hasMock?`<div class="day-badge" style="background:${dpc.bg};color:${dpc.border};border:1px solid ${dpc.border}33">M</div>`:""}
+      ${d.isExam?`<div class="day-badge" style="background:rgba(224,92,122,.12);color:#f9a8d4;border:1px solid rgba(224,92,122,.3)">★</div>`:""}
+    </div>`;
+  }
+  el.innerHTML=html;
+
+  el.querySelectorAll(".filter-btn").forEach(btn=>{
+    btn.addEventListener("click",()=>{S.activeFilter=btn.dataset.filter;renderAll();});
+  });
+  el.querySelectorAll(".day-row").forEach(row=>{
+    row.addEventListener("click",()=>{
+      S.selectedIdx=parseInt(row.dataset.di);
+      S.activeTab="quant";
+      save();
+      switchScreen("today");
+    });
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// RENDER STATS
+// ═══════════════════════════════════════════════════════════════════
+function renderStats(){
+  const el=document.getElementById("screen-stats");
+  const totalT=ALL_DAYS.reduce((s,_,di)=>s+dayTotal(di),0);
+  const totalD=ALL_DAYS.reduce((s,_,di)=>s+dayDone(di),0);
+  const totalPct=Math.round((totalD/totalT)*100)||0;
+  const streak=calcStreak();
+  const daysLeft=daysToExam();
+  const mockDays=ALL_DAYS.filter(d=>d.hasMock&&Object.keys(S.mockScores[d.idx]||{}).length>0);
+  const secStats=SECTIONS.map(sec=>{
+    let done=0,total=0;
+    ALL_DAYS.forEach((_,di)=>{done+=secDone(di,sec.key);total+=(ALL_DAYS[di].tasks[sec.key]?.length||0);});
+    return{...sec,done,total,pct:total?Math.round((done/total)*100):0};
+  });
+
+  let html=`<div class="app-header">
+    <div class="header-row"><div><div class="header-title">Stats</div><div class="header-sub">YOUR PROGRESS</div></div></div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num" style="color:#f5c842">${totalPct}%</div>
+      <div class="stat-label">Overall Done</div>
+      <div class="prog-track" style="margin-top:6px"><div class="prog-fill" style="width:${totalPct}%;background:linear-gradient(90deg,#3d8ef8,#a855f7,#f5c842)"></div></div>
+    </div>
+    <div class="stat-card">
+      <div class="streak-fire">🔥</div>
+      <div class="stat-num" style="color:#f87171">${streak}</div>
+      <div class="stat-label">Day Streak</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:#3ecf8e">${totalD}</div>
+      <div class="stat-label">Tasks Done</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:#a855f7">${daysLeft}</div>
+      <div class="stat-label">Days to Exam</div>
+    </div>
+  </div>
+
+  <div style="padding:14px 16px 4px">
+    <div style="font-size:.6rem;color:#3a3a5a;letter-spacing:.12em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:8px">Section Progress</div>
+    ${secStats.map(sec=>`
+    <div style="background:#131320;border:1px solid #1e1e32;border-radius:10px;padding:12px;margin-bottom:6px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <div style="font-size:.82rem;font-weight:600;color:${sec.color}">${sec.icon} ${sec.label}</div>
+        <div style="font-size:.7rem;font-family:'JetBrains Mono',monospace;color:${sec.pct===100?"#3ecf8e":sec.color}">${sec.pct}% · ${sec.done}/${sec.total}</div>
+      </div>
+      <div class="prog-track"><div class="prog-fill" style="width:${sec.pct}%;background:${sec.pct===100?"#3ecf8e":sec.color}"></div></div>
+    </div>`).join("")}
+  </div>
+
+  <div style="padding:8px 16px 4px">
+    <div style="font-size:.6rem;color:#3a3a5a;letter-spacing:.12em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:8px">Mock Score Log</div>
+    ${mockDays.length===0?`<div style="padding:20px;text-align:center;color:#3a3a5a;font-size:.8rem">No mock scores saved yet</div>`:
+    mockDays.map(d=>{
+      const ms=S.mockScores[d.idx];
+      return`<div class="mock-log-item">
+        <div class="mock-log-date">${d.dateStr} · ${d.label}</div>
+        <div class="mock-log-scores">
+          ${ms.quant?`<span class="mock-score-chip" style="background:rgba(61,142,248,.12);color:#7ab8ff">Q: ${ms.quant}</span>`:""}
+          ${ms.reasoning?`<span class="mock-score-chip" style="background:rgba(168,85,247,.12);color:#c084fc">R: ${ms.reasoning}</span>`:""}
+          ${ms.english?`<span class="mock-score-chip" style="background:rgba(62,207,142,.12);color:#6ee7b7">E: ${ms.english}</span>`:""}
+          ${ms.ga?`<span class="mock-score-chip" style="background:rgba(248,113,113,.12);color:#fca5a5">GA: ${ms.ga}</span>`:""}
+          ${ms.total?`<span class="mock-score-chip" style="background:rgba(245,200,66,.12);color:#fcd34d">Total: ${ms.total}</span>`:""}
+        </div>
+      </div>`;
+    }).join("")}
+  </div>`;
+
+  el.innerHTML=html;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// RENDER SETTINGS
+// ═══════════════════════════════════════════════════════════════════
+function renderSettings(){
+  const el=document.getElementById("screen-settings");
+  el.innerHTML=`<div class="app-header">
+    <div class="header-row"><div><div class="header-title">Settings</div><div class="header-sub">PREFERENCES & DATA</div></div></div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-title">Exam Info</div>
+    <div class="setting-row">
+      <div class="setting-left"><div class="setting-label">Exam Date</div><div class="setting-desc">SBI PO Prelims</div></div>
+      <div style="font-size:.8rem;color:#f5c842;font-family:'JetBrains Mono',monospace;font-weight:700">Aug 1, 2026</div>
+    </div>
+    <div class="setting-row">
+      <div class="setting-left"><div class="setting-label">Plan Start</div><div class="setting-desc">First study day</div></div>
+      <div style="font-size:.8rem;color:#7ab8ff;font-family:'JetBrains Mono',monospace;font-weight:700">May 19, 2026</div>
+    </div>
+    <div class="setting-row">
+      <div class="setting-left"><div class="setting-label">Days Remaining</div><div class="setting-desc">To exam day</div></div>
+      <div style="font-size:.8rem;color:#c084fc;font-family:'JetBrains Mono',monospace;font-weight:700">${daysToExam()} days</div>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-title">Display</div>
+    <div class="setting-row">
+      <div class="setting-left"><div class="setting-label">Show Mini Progress Bars</div><div class="setting-desc">Section bars on Today screen</div></div>
+      <div class="toggle on" id="toggle-mini"><div class="toggle-dot"></div></div>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-title">Install as App</div>
+    <div class="setting-row" style="flex-direction:column;align-items:flex-start;gap:8px">
+      <div class="setting-label">Add to Home Screen</div>
+      <div class="setting-desc" style="line-height:1.6">On Android Chrome: tap ⋮ menu → "Add to Home screen"<br>On iOS Safari: tap Share → "Add to Home Screen"<br>Opens fullscreen like a native app!</div>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-title">Data</div>
+    <div class="setting-row">
+      <div class="setting-left"><div class="setting-label">Total Tasks Completed</div></div>
+      <div style="font-size:.9rem;color:#3ecf8e;font-weight:700;font-family:'JetBrains Mono',monospace">${ALL_DAYS.reduce((s,_,di)=>s+dayDone(di),0)}</div>
+    </div>
+    <div class="setting-row">
+      <div class="setting-left"><div class="setting-label">Custom Edits</div></div>
+      <div style="font-size:.9rem;color:#f5c842;font-weight:700;font-family:'JetBrains Mono',monospace">${Object.keys(S.customTasks).length}</div>
+    </div>
+    <div class="setting-row">
+      <div class="setting-left"><div class="setting-label">Mock Scores Saved</div></div>
+      <div style="font-size:.9rem;color:#a855f7;font-weight:700;font-family:'JetBrains Mono',monospace">${Object.keys(S.mockScores).length}</div>
+    </div>
+  </div>
+
+  <div style="height:14px"></div>
+  <button class="danger-btn" id="reset-all">🗑️ Reset All Progress</button>
+  <div style="height:20px"></div>`;
+
+  document.getElementById("reset-all")?.addEventListener("click",()=>{
+    if(confirm("Reset ALL progress, notes, scores and custom edits? This cannot be undone.")){
+      S.checked={};S.customTasks={};S.notes={};S.mockScores={};
+      save();renderSettings();
+      toast("All data cleared","#ef4444");
+    }
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// RENDER DISPATCHER
+// ═══════════════════════════════════════════════════════════════════
+function renderScreen(name){
+  if(name==="today") renderToday();
+  else if(name==="all") renderAll();
+  else if(name==="stats") renderStats();
+  else if(name==="settings") renderSettings();
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// SWIPE NAVIGATION (left/right between days)
+// ═══════════════════════════════════════════════════════════════════
+let touchStartX=0,touchStartY=0;
+document.getElementById("screen-today").addEventListener("touchstart",e=>{
+  touchStartX=e.touches[0].clientX;
+  touchStartY=e.touches[0].clientY;
+},{passive:true});
+document.getElementById("screen-today").addEventListener("touchend",e=>{
+  const dx=e.changedTouches[0].clientX-touchStartX;
+  const dy=Math.abs(e.changedTouches[0].clientY-touchStartY);
+  if(Math.abs(dx)>60&&dy<40){
+    if(dx<0&&S.selectedIdx<ALL_DAYS.length-1){S.selectedIdx++;save();renderToday();}
+    else if(dx>0&&S.selectedIdx>0){S.selectedIdx--;save();renderToday();}
+  }
+},{passive:true});
+
+// ═══════════════════════════════════════════════════════════════════
+// BOOT
+// ═══════════════════════════════════════════════════════════════════
+load();
+// Auto-select today
+(function(){
+  const today=new Date(),start=new Date(2026,4,19);
+  const diff=Math.floor((today-start)/86400000);
+  if(diff>=0&&diff<ALL_DAYS.length) S.selectedIdx=diff;
+})();
+
+// Splash then render
+setTimeout(()=>{
+  document.getElementById("splash").classList.add("hide");
+  setTimeout(()=>document.getElementById("splash").style.display="none",400);
+  renderToday();
+},1300);
+</script>
+</body>
+</html>
