@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SBI PO 2026 — 74-Day Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:#252535;border-radius:2px}
+body{background:#080810;color:#e0e0f0;font-family:'DM Sans','Segoe UI',sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+button{cursor:pointer;font-family:inherit}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fadeUp .2s ease}
+.tr:hover{background:rgba(255,255,255,0.04)!important}
+.pill:hover{opacity:.82}
+.nav-btn:hover{background:rgba(255,255,255,0.08)!important}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────────────────────────────────────────
+const SECTIONS = [
+  { key:"quant",     label:"Quant",     icon:"📊", color:"#3d8ef8", bg:"rgba(61,142,248,0.10)" },
+  { key:"reasoning", label:"Reasoning", icon:"🧩", color:"#a855f7", bg:"rgba(168,85,247,0.10)" },
+  { key:"english",   label:"English",   icon:"📝", color:"#3ecf8e", bg:"rgba(62,207,142,0.10)" },
+  { key:"ga",        label:"GA",        icon:"🌐", color:"#f87171", bg:"rgba(248,113,113,0.10)" },
+  { key:"common",    label:"Common",    icon:"⚡", color:"#f5c842", bg:"rgba(245,200,66,0.10)" },
+];
+const PC = {
+  1:{border:"#3d8ef8",text:"#7ab8ff",bg:"rgba(61,142,248,0.08)",label:"Syllabus Phase"},
+  2:{border:"#a855f7",text:"#c084fc",bg:"rgba(168,85,247,0.08)",label:"Mains Focus"},
+  3:{border:"#f5c842",text:"#fcd34d",bg:"rgba(245,200,66,0.08)",label:"Mock Marathon"},
+};
+const TAG_STYLE = {
+  study:    {color:"#7ab8ff",label:"STUDY"},
+  sectional:{color:"#a855f7",label:"SECTIONAL"},
+  mock:     {color:"#f5c842",label:"MOCK"},
+  analysis: {color:"#94a3b8",label:"ANALYSIS"},
+  review:   {color:"#6b7280",label:"REVIEW"},
+  desc:     {color:"#fb923c",label:"DESC"},
+  "ga-task":{color:"#f87171",label:"GA"},
+};
+
+function mk(sec,text,tag){return{section:sec,text,tag};}
+
+function buildDay(q,r,e,g,hasMock,phase,isExam,isRest){
+  if(isExam) return {
+    quant:    [mk("quant","Attempt Quant — track time strictly","mock"),mk("quant","Max 20 min on Quant, move on if stuck","review")],
+    reasoning:[mk("reasoning","Attempt Reasoning — puzzles first","mock"),mk("reasoning","Don't spend >2 min on any single puzzle","review")],
+    english:  [mk("english","Attempt English — RC first","mock"),mk("english","No blank attempts — attempt all Qs","review")],
+    ga:       [mk("ga","Carry admit card + photo ID","ga-task"),mk("ga","Reach exam centre 30 min before time","ga-task")],
+    common:   [mk("common","Wake up fresh — light breakfast","review"),mk("common","Trust your 74 days of work 💪","review")],
+  };
+  if(isRest) return {
+    quant:    [mk("quant","Light: Glance formula/shortcut notes (20 min)","review")],
+    reasoning:[mk("reasoning","Light: Skim puzzle types list (10 min)","review")],
+    english:  [mk("english","Light: Read 1 RC passage (no pressure)","review")],
+    ga:       [mk("ga","GA capsule — light skim only (20 min)","ga-task")],
+    common:   [mk("common","Sleep early — 10 PM","review"),mk("common","No screens after 8 PM","review")],
+  };
+  const t={quant:[],reasoning:[],english:[],ga:[],common:[]};
+  // Quant
+  t.quant.push(mk("quant",`Study: ${q} — concepts + shortcuts (90 min)`,"study"));
+  t.quant.push(mk("quant",`Practice: ${q} — 40 Qs (timed, 35 min)`,"study"));
+  t.quant.push(mk("quant","Sectional Test — Quant (35 Qs, 30 min strict)","sectional"));
+  t.quant.push(mk("quant","Analyse Quant sectional — note every wrong answer","analysis"));
+  if(hasMock) t.quant.push(mk("quant","Mock review — Quant section analysis","analysis"));
+  // Reasoning
+  t.reasoning.push(mk("reasoning",`Study: ${r} — concepts + patterns (90 min)`,"study"));
+  t.reasoning.push(mk("reasoning",`Practice: ${r} — 30 Qs (timed, 30 min)`,"study"));
+  t.reasoning.push(mk("reasoning","Sectional Test — Reasoning (35 Qs, 30 min strict)","sectional"));
+  t.reasoning.push(mk("reasoning","Analyse Reasoning sectional — note error patterns","analysis"));
+  if(hasMock) t.reasoning.push(mk("reasoning","Mock review — Reasoning section analysis","analysis"));
+  // English
+  t.english.push(mk("english",`Study: ${e} — rules + examples (60 min)`,"study"));
+  t.english.push(mk("english",`Practice: ${e} — 30 Qs (timed, 25 min)`,"study"));
+  t.english.push(mk("english","Sectional Test — English (30 Qs, 25 min strict)","sectional"));
+  t.english.push(mk("english","Analyse English sectional — vocab + grammar gaps","analysis"));
+  if(hasMock) t.english.push(mk("english","Mock review — English section analysis","analysis"));
+  if(phase>=2){
+    t.english.push(mk("english","Descriptive: Write 1 Essay (25 min timed)","desc"));
+    t.english.push(mk("english","Descriptive: Write 1 Letter (15 min timed)","desc"));
+  }
+  // GA
+  t.ga.push(mk("ga","Current Affairs / News — 30 min (morning)","ga-task"));
+  t.ga.push(mk("ga",`GA Study: ${g} (45 min)`,"ga-task"));
+  t.ga.push(mk("ga","GA Sectional — 25 Qs (20 min)","sectional"));
+  t.ga.push(mk("ga","Update GA capsule notes","review"));
+  // Common
+  if(hasMock){
+    t.common.push(mk("common","FULL PRELIMS MOCK — 60 min (exam conditions)","mock"));
+    t.common.push(mk("common","Mock score log — record section-wise marks","analysis"));
+    t.common.push(mk("common","Weak topic drill from mock — 60 min","study"));
+  }
+  t.common.push(mk("common","Warm-up: 20 mixed Qs across subjects (15 min)","review"));
+  t.common.push(mk("common",phase>=2?"Formula + shortcut notes — 15 min review":"Make formula/shortcut notes (15 min)","review"));
+  t.common.push(mk("common","Error log update — all subjects","review"));
+  t.common.push(mk("common","Plan tomorrow — mark weak topics to revisit","review"));
+  return t;
+}
+
+const RAW = [
+  // Phase 1 (May 19 – Jun 7, 20 days)
+  {q:"Percentages",r:"Direction Sense",e:"Vocabulary — 20 new words + usage",g:"RBI monetary policy tools (Repo, SLR, CRR)",mock:false,phase:1},
+  {q:"Profit & Loss",r:"Floor/Box Puzzles",e:"Cloze Test",g:"Govt schemes — PM Jan Dhan, MUDRA",mock:false,phase:1},
+  {q:"Discount + Marked Price",r:"Mixed Puzzles (linear + circular)",e:"Para Jumbles",g:"Awards & appointments (last month)",mock:false,phase:1},
+  {q:"Ratio & Proportion",r:"Syllogism (all cases)",e:"Sentence Completion",g:"Static GK — Indian banks HQ + taglines (15)",mock:false,phase:1},
+  {q:"Averages",r:"Inequalities (coded + direct)",e:"Fill in the Blanks (double)",g:"Economy news digest",mock:true,phase:1},
+  {q:"Age Problems",r:"Coding-Decoding (all types)",e:"Sentence Rearrangement",g:"Capitals + currencies (15 countries)",mock:false,phase:1},
+  {q:"Simple Interest",r:"Order & Ranking",e:"Idioms & Phrases (20)",g:"Sports news + recent tournaments",mock:false,phase:1},
+  {q:"Compound Interest",r:"Alphanumeric Series",e:"Word Usage / Odd one out",g:"National appointments (last 2 months)",mock:false,phase:1},
+  {q:"Time & Work",r:"Data Sufficiency",e:"RC — inference based Qs",g:"International summits + agreements",mock:false,phase:1},
+  {q:"Speed, Distance & Time",r:"Input-Output Machine",e:"Para Summary",g:"Budget highlights (key figures)",mock:false,phase:1},
+  {q:"Mixtures & Alligations",r:"Blood Relations (complex)",e:"Error Spotting (advanced)",g:"Banking terms glossary (15 terms)",mock:false,phase:1},
+  {q:"Partnership",r:"Syllogism (advanced)",e:"Double Fillers (30 Qs)",g:"Revision — all GA so far",mock:true,phase:1},
+  {q:"Revision W1+W2 — 60 Qs mixed",r:"Puzzle marathon (4 sets)",e:"RC + Vocab combo (2 passages)",g:"RBI policy revision",mock:false,phase:1},
+  {q:"Mensuration basics (2D)",r:"Mixed difficult puzzles",e:"Cloze + Para Jumbles",g:"Govt schemes revision",mock:false,phase:1},
+  {q:"Number Series (pattern finding)",r:"Coded Inequalities",e:"Sentence Improvement",g:"Capitals + currencies (15 more)",mock:false,phase:1},
+  {q:"Quadratic Equations",r:"Input-Output (hard)",e:"Long RC passage (Mains level)",g:"Awards — Nobel, Padma, sports",mock:false,phase:1},
+  {q:"DI — Bar Graph + Line Graph",r:"Scheduling Puzzle",e:"Summary writing",g:"National news digest (last month)",mock:false,phase:1},
+  {q:"DI — Table + Pie Chart",r:"Floor+Box+Circular combo puzzle",e:"Word swap + phrase replacement",g:"International news digest",mock:false,phase:1},
+  {q:"DI — Caselet DI",r:"Critical Reasoning intro",e:"RC Mains-level (long passage)",g:"Economy + banking news",mock:true,phase:1},
+  {q:"Phase 1 full revision — 50 Qs",r:"Phase 1 full revision — 40 Qs",e:"Phase 1 full revision — 30 Qs",g:"GA capsule — full revision",mock:false,phase:1},
+  // Phase 2 (Jun 8 – Jul 1, 24 days)
+  {q:"DI — all types deep dive (4 sets)",r:"Complex Multi-variable Puzzles",e:"Long RC + inference Qs",g:"Financial institutions (IMF, World Bank, ADB)",mock:false,phase:2},
+  {q:"Probability (basic to adv)",r:"Critical Reasoning — assumptions",e:"Connectors + sentence fillers",g:"Types of bank accounts + NBFC",mock:false,phase:2},
+  {q:"Permutation & Combination",r:"Statement-Conclusion",e:"Match the column + word usage",g:"Monetary policy — deep revision",mock:false,phase:2},
+  {q:"P&C + Probability mixed (40 Qs)",r:"Course of Action",e:"RC — 3 long passages (timed)",g:"Govt schemes (PMAY, Skill India, Startup India)",mock:false,phase:2},
+  {q:"Mensuration 2D + 3D",r:"Verbal Reasoning",e:"Long RC + inference + summary",g:"Sports events + India's performance",mock:true,phase:2},
+  {q:"DI — Mixed (3 sets)",r:"Data Sufficiency (Mains)",e:"Double fillers + word usage (Mains)",g:"RBI annual report highlights",mock:false,phase:2},
+  {q:"Advanced Number Series",r:"Machine Input-Output (hard)",e:"Sentence rearrangement (Mains)",g:"Budget 2026 key numbers",mock:false,phase:2},
+  {q:"Quadratic (Mains level, 40 Qs)",r:"Scheduling (hard, timed)",e:"RC Mains — critical reasoning type",g:"Awards — Bharat Ratna, national awards",mock:true,phase:2},
+  {q:"DI Caselet — deep (3 sets)",r:"Blood Relation + Puzzle combo",e:"Para summary (3 passages)",g:"International appointments",mock:false,phase:2},
+  {q:"Mixed Mains DI (3 sets)",r:"Coded blood relation",e:"Error spotting Mains (40 Qs)",g:"Economy news last 3 months",mock:false,phase:2},
+  {q:"Arithmetic revision (all Prelims topics, 50 Qs)",r:"Critical Reasoning (hard, 30 Qs)",e:"RC + vocabulary combined",g:"National GK — capitals, rivers, parks",mock:true,phase:2},
+  {q:"DI speed drill (4 sets, timed)",r:"Verbal + Analytical combined",e:"Long RC — 2 passages (Mains)",g:"Banking awareness — credit policy, NEFT/RTGS",mock:false,phase:2},
+  {q:"Probability + P&C revision (30 Qs)",r:"Puzzle marathon Mains (3 hard)",e:"Sentence improvement + connectors",g:"Static GK — important HQs (25)",mock:false,phase:2},
+  {q:"Full Mains-level Quant section (45 min)",r:"Full Mains-level Reasoning (45 min)",e:"Full Mains-level English (40 min)",g:"Current affairs GA section (full)",mock:true,phase:2},
+  {q:"DI revision — 2 sets",r:"Statement-Assumption revision",e:"Formal Letter — 2 attempts (timed)",g:"Economy news digest",mock:false,phase:2},
+  {q:"Arithmetic weak topics drill",r:"CR full revision (25 Qs)",e:"Essay — economy topic (25 min timed)",g:"Banking + RBI revision",mock:false,phase:2},
+  {q:"Mixed DI (Mains, 3 sets timed)",r:"Mixed Mains Reasoning (40 Qs)",e:"RC — 3 passages + summary",g:"Current affairs full capsule",mock:true,phase:2},
+  {q:"DI Caselet + Table mixed",r:"Puzzle + CR combo (timed)",e:"Match the column + para jumbles (Mains)",g:"Govt schemes final list",mock:false,phase:2},
+  {q:"Quant all weak topics — 60 Qs",r:"Puzzle final drill (2 sets)",e:"Full Mains English section (timed)",g:"Static GK — HQs + currencies final",mock:false,phase:2},
+  {q:"Mains DI — 3 sets + Caselet",r:"CR + Verbal + Scheduling combo",e:"Essay + Letter together (40 min timed)",g:"Full GA mock section (25 Qs)",mock:true,phase:2},
+  {q:"Pending Quant topics drill",r:"Pending Reasoning topics drill",e:"Pending English topics drill",g:"Revision — Govt schemes + RBI",mock:false,phase:2},
+  {q:"Quant full revision — 60 Qs",r:"Reasoning full revision — 50 Qs",e:"English full revision — 40 Qs",g:"Current affairs last 3 months capsule",mock:false,phase:2},
+  {q:"SYLLABUS COMPLETE — Quant revision",r:"SYLLABUS COMPLETE — Reasoning revision",e:"SYLLABUS COMPLETE — English revision",g:"SYLLABUS COMPLETE — GA full capsule",mock:true,phase:2},
+  {q:"Phase 2 all weak topics — 50 Qs",r:"Error log weak Reasoning — 30 Qs",e:"Error log weak English — 30 Qs",g:"GA mock + capsule review",mock:false,phase:2},
+  // Phase 3 (Jul 1 – Aug 1, 31 days; last 2 are rest+exam)
+  {q:"DI — 3 sets timed",r:"Complex Puzzles (2 sets, timed)",e:"RC — 2 Mains passages",g:"Daily news + banking update",mock:true,phase:3},
+  {q:"Arithmetic speed drill — 40 Qs",r:"CR — 20 Qs timed",e:"Essay + Letter (timed)",g:"Capsule read — economy + RBI",mock:false,phase:3},
+  {q:"DI + Arithmetic combo — 50 Qs",r:"Puzzle + Syllogism drill",e:"RC + Error Spotting (Mains)",g:"Daily news + appointments",mock:true,phase:3},
+  {q:"P&C + Probability drill",r:"Scheduling + Blood relation combo",e:"Para summary + connectors",g:"Sports + awards revision",mock:false,phase:3},
+  {q:"DI — Caselet + Table (timed)",r:"CR + Verbal Reasoning combo",e:"Sentence improvement (Mains)",g:"Banking terms revision",mock:true,phase:3},
+  {q:"Number Series + Quadratic drill",r:"Multi-var Puzzle marathon",e:"RC — 3 long passages",g:"Govt schemes revision",mock:false,phase:3},
+  {q:"Full Mains Quant section (45 min)",r:"Full Mains Reasoning section (45 min)",e:"Full Mains English section (40 min)",g:"Full GA mock section",mock:true,phase:3},
+  {q:"DI speed — 4 sets (timed)",r:"Puzzle — 3 hard sets",e:"RC Mains + summary",g:"Daily news + economy",mock:true,phase:3},
+  {q:"Arithmetic revision — 50 Qs",r:"CR full — 25 Qs timed",e:"Essay + Letter timed",g:"Static GK final — HQs, currencies",mock:false,phase:3},
+  {q:"DI mixed — 3 sets",r:"Scheduling + Floor puzzle combo",e:"Error spotting + word usage",g:"Current affairs capsule",mock:true,phase:3},
+  {q:"P&C + Probability + Mensuration",r:"Blood relation + puzzle combo",e:"RC + inference (3 passages)",g:"Banking awareness revision",mock:false,phase:3},
+  {q:"Number Series + Quadratic",r:"Coded inequality + Syllogism",e:"Sentence fillers + connectors",g:"Daily news + RBI update",mock:true,phase:3},
+  {q:"Weak Quant topics — 60 Qs",r:"Weak Reasoning topics — 40 Qs",e:"Weak English topics — 40 Qs",g:"Economy + budget revision",mock:false,phase:3},
+  {q:"Full Mains Quant (45 min)",r:"Full Mains Reasoning (45 min)",e:"Full Mains English (40 min)",g:"Full GA mock",mock:true,phase:3},
+  {q:"DI — all types (4 sets, speed)",r:"Hard puzzle marathon (3 sets)",e:"RC — 3 passages + essay",g:"Daily news + economy",mock:true,phase:3},
+  {q:"Arithmetic — 60 Qs (all topics)",r:"CR + Verbal combo (30 Qs)",e:"Letter + word usage",g:"Sports + awards",mock:false,phase:3},
+  {q:"DI Caselet deep drill",r:"Scheduling hard (2 sets)",e:"RC Mains (3 passages)",g:"National + international GK",mock:true,phase:3},
+  {q:"P&C + Probability — 40 Qs",r:"Multi-variable Puzzle — 2 sets",e:"Para summary + connectors",g:"Banking current affairs",mock:false,phase:3},
+  {q:"Quadratic + Number Series — 50 Qs",r:"CR full — 30 Qs",e:"Full Mains English (40 min)",g:"Full GA capsule revision",mock:true,phase:3},
+  {q:"Weak areas drill — 50 Qs",r:"Weak areas drill — 40 Qs",e:"Weak areas drill — 30 Qs",g:"Govt schemes + RBI final",mock:false,phase:3},
+  {q:"Full Mains Quant (45 min)",r:"Full Mains Reasoning (45 min)",e:"Full Mains English + Descriptive",g:"Full GA mock section",mock:true,phase:3},
+  {q:"DI — 3 sets (maintain speed)",r:"Puzzle + CR (maintain)",e:"RC + Essay (maintain)",g:"Daily news + capsule",mock:true,phase:3},
+  {q:"Arithmetic light drill — 40 Qs",r:"Puzzles light — 2 sets",e:"Letter + RC (light)",g:"Banking + RBI final notes",mock:false,phase:3},
+  {q:"DI mixed light (2 sets)",r:"CR + Scheduling (light)",e:"Error spotting + word usage",g:"Static GK final read",mock:true,phase:3},
+  {q:"Formula notes — full read (30 min)",r:"Puzzle types checklist — read",e:"Grammar rules — final read",g:"Capsule final read",mock:false,phase:3},
+  {q:"Number Series + Quadratic (light)",r:"Syllogism + Inequality (light)",e:"Para jumbles + fillers (light)",g:"Current affairs final",mock:true,phase:3},
+  {q:"Error log review — Quant patterns",r:"Error log review — Reasoning patterns",e:"Error log review — English patterns",g:"GA weak areas — final",mock:false,phase:3},
+  {q:"Light: Glance weak Quant notes",r:"Light: Glance weak Reasoning notes",e:"Light: 1 RC passage + 1 essay read",g:"GA capsule — final skim",mock:false,phase:3},
+  {q:"Formula/shortcut notes final read",r:"Puzzle strategy notes — skim",e:"RC approach notes — skim",g:"Banking + current affairs capsule — final",mock:false,phase:3},
+  {isRest:true,q:"",r:"",e:"",g:"",mock:false,phase:3},
+  {isExam:true,q:"",r:"",e:"",g:"",mock:false,phase:3},
+];
+
+function buildSchedule(raw){
+  if(raw.isExam) return [
+    {time:"6:00 AM",act:"Wake up — light breakfast",s:null},
+    {time:"7:30 AM",act:"Leave for exam centre",s:null},
+    {time:"EXAM",   act:"SBI PO Prelims — 60 min",s:"common"},
+    {time:"After",  act:"Rest. You did the work.",s:null},
+  ];
+  if(raw.isRest) return [
+    {time:"8:00 AM", act:"Wake up (no alarm stress)",s:null},
+    {time:"9:00 AM", act:"Light: Formula notes glance (20 min)",s:"quant"},
+    {time:"4:00 PM", act:"Light: GA capsule skim (20 min)",s:"ga"},
+    {time:"10:00 PM",act:"Sleep early",s:null},
+  ];
+  if(raw.mock) return [
+    {time:"6:00 AM", act:"GA / Current Affairs (30 min)",s:"ga"},
+    {time:"6:30 AM", act:"Warm-up: 20 mixed Qs (15 min)",s:"common"},
+    {time:"6:45 AM", act:`Quant Study — ${raw.q} (90 min)`,s:"quant"},
+    {time:"8:15 AM", act:"Quant Sectional Test (35 Qs, 30 min)",s:"quant"},
+    {time:"8:45 AM", act:"Quant Analysis + Error log (20 min)",s:"quant"},
+    {time:"9:05 AM", act:`Reasoning Study — ${raw.r} (90 min)`,s:"reasoning"},
+    {time:"10:35 AM",act:"Reasoning Sectional Test (35 Qs, 30 min)",s:"reasoning"},
+    {time:"11:05 AM",act:"Reasoning Analysis (20 min)",s:"reasoning"},
+    {time:"11:25 AM",act:"Break + Lunch (30 min)",s:"common"},
+    {time:"11:55 AM",act:`English Study — ${raw.e} (60 min)`,s:"english"},
+    {time:"12:55 PM",act:"English Sectional Test (30 Qs, 25 min)",s:"english"},
+    {time:"1:20 PM", act:"English Analysis (15 min)",s:"english"},
+    {time:"1:35 PM", act:`GA Study — ${raw.g} (45 min)`,s:"ga"},
+    {time:"2:20 PM", act:"GA Sectional (25 Qs, 20 min)",s:"ga"},
+    {time:"2:40 PM", act:"Break (20 min)",s:"common"},
+    {time:"3:00 PM", act:"FULL MOCK — 60 min (exam conditions)",s:"common"},
+    {time:"4:00 PM", act:"Mock Analysis — all sections (60 min)",s:"common"},
+    {time:"5:00 PM", act:"Weak topic drill from mock (60 min)",s:"common"},
+    {time:"6:00 PM", act:"Break (20 min)",s:"common"},
+    {time:"6:20 PM", act:raw.phase>=2?"Descriptive — Essay + Letter (40 min timed)":"Formula/shortcut notes (30 min)",s:raw.phase>=2?"english":"common"},
+    {time:"7:00 PM", act:"Error log update + plan tomorrow (20 min)",s:"common"},
+    {time:"7:20 PM", act:"Done ✓ — 10 hrs complete",s:"common"},
+  ];
+  return [
+    {time:"6:00 AM", act:"GA / Current Affairs (30 min)",s:"ga"},
+    {time:"6:30 AM", act:"Warm-up: 20 mixed Qs (15 min)",s:"common"},
+    {time:"6:45 AM", act:`Quant Study — ${raw.q} (2 hrs)`,s:"quant"},
+    {time:"8:45 AM", act:"Quant Sectional Test (35 Qs, 30 min)",s:"quant"},
+    {time:"9:15 AM", act:"Quant Analysis + Error log (20 min)",s:"quant"},
+    {time:"9:35 AM", act:`Reasoning Study — ${raw.r} (2 hrs)`,s:"reasoning"},
+    {time:"11:35 AM",act:"Reasoning Sectional Test (35 Qs, 30 min)",s:"reasoning"},
+    {time:"12:05 PM",act:"Reasoning Analysis (20 min)",s:"reasoning"},
+    {time:"12:25 PM",act:"Break + Lunch (30 min)",s:"common"},
+    {time:"12:55 PM",act:`English Study — ${raw.e} (90 min)`,s:"english"},
+    {time:"2:25 PM", act:"English Sectional Test (30 Qs, 25 min)",s:"english"},
+    {time:"2:50 PM", act:"English Analysis (15 min)",s:"english"},
+    {time:"3:05 PM", act:`GA Study — ${raw.g} (45 min)`,s:"ga"},
+    {time:"3:50 PM", act:"GA Sectional (25 Qs, 20 min)",s:"ga"},
+    {time:"4:10 PM", act:"Break (20 min)",s:"common"},
+    {time:"4:30 PM", act:"Mixed practice — 50 Qs all subjects (60 min)",s:"common"},
+    {time:"5:30 PM", act:"Weak topic drill — today's weakest (60 min)",s:"common"},
+    {time:"6:30 PM", act:"Break (15 min)",s:"common"},
+    {time:"6:45 PM", act:raw.phase>=2?"Descriptive — Essay + Letter (40 min timed)":"Formula/shortcut notes (30 min)",s:raw.phase>=2?"english":"common"},
+    {time:"7:25 PM", act:"Revision sprint — all subjects (20 min)",s:"common"},
+    {time:"7:45 PM", act:"Error log + plan tomorrow (20 min)",s:"common"},
+    {time:"8:05 PM", act:"Done ✓ — 10 hrs complete",s:"common"},
+  ];
+}
+
+function generateDays(){
+  const start = new Date(2026,4,19);
+  return RAW.map((raw,idx)=>{
+    const date = new Date(start);
+    date.setDate(start.getDate()+idx);
+    const dateStr = date.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+    const weekNum = Math.floor(idx/7)+1;
+    const dayInWeek = (idx%7)+1;
+    return {
+      idx, date, dateStr, phase:raw.phase,
+      label:`W${weekNum}·D${dayInWeek}`,
+      hasMock:!!raw.mock, isExam:!!raw.isExam, isRest:!!raw.isRest,
+      tasks: buildDay(raw.q,raw.r,raw.e,raw.g,raw.mock,raw.phase,raw.isExam,raw.isRest),
+      schedule: buildSchedule(raw),
+    };
+  });
+}
+
+const ALL_DAYS = generateDays();
+
+// ─────────────────────────────────────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────────────────────────────────────
+let state = {
+  checked: {},       // "di-sec-ti" -> bool
+  selectedIdx: 0,
+  view: "day",       // day | all
+  tab: "quant",      // quant | reasoning | english | ga | common | schedule
+};
+
+// Persist to localStorage
+function saveChecked(){
+  try{ localStorage.setItem("sbi-plan-v3", JSON.stringify(state.checked)); }catch(e){}
+}
+function loadChecked(){
+  try{
+    const s = localStorage.getItem("sbi-plan-v3");
+    if(s) state.checked = JSON.parse(s);
+  }catch(e){}
+}
+
+function sectionDone(di,sec){
+  const tasks = ALL_DAYS[di].tasks[sec]||[];
+  return tasks.filter((_,ti)=>state.checked[`${di}-${sec}-${ti}`]).length;
+}
+function dayDone(di){ return SECTIONS.reduce((s,sec)=>s+sectionDone(di,sec.key),0); }
+function dayTotal(di){ return SECTIONS.reduce((s,sec)=>s+(ALL_DAYS[di].tasks[sec.key]?.length||0),0); }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// RENDER
+// ─────────────────────────────────────────────────────────────────────────────
+function h(tag, attrs={}, ...children){
+  const el = document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs)){
+    if(k==="style" && typeof v==="object") Object.assign(el.style,v);
+    else if(k==="className") el.className=v;
+    else if(k.startsWith("on")) el.addEventListener(k.slice(2).toLowerCase(),v);
+    else el.setAttribute(k,v);
+  }
+  for(const c of children){
+    if(c==null||c===false) continue;
+    if(typeof c==="string"||typeof c==="number") el.appendChild(document.createTextNode(String(c)));
+    else el.appendChild(c);
+  }
+  return el;
+}
+
+function css(obj){ return Object.entries(obj).map(([k,v])=>`${k.replace(/([A-Z])/g,m=>"-"+m.toLowerCase())}:${v}`).join(";"); }
+
+function render(){
+  const app = document.getElementById("app");
+  app.innerHTML="";
+  app.appendChild(buildApp());
+}
+
+function buildApp(){
+  const wrap = h("div",{style:{minHeight:"100vh",background:"#080810",color:"#e0e0f0",fontFamily:"'DM Sans','Segoe UI',sans-serif",display:"flex",flexDirection:"column"}});
+
+  // ── TOP BAR ──
+  const topBar = h("div",{style:{background:"#0d0d1a",borderBottom:"1px solid #1a1a2e",padding:"9px 13px",display:"flex",alignItems:"center",justifyContent:"space-between",position:"sticky",top:"0",zIndex:"100"}},
+    h("div",{},
+      h("div",{style:{fontFamily:"'Bebas Neue',sans-serif",fontSize:"1.2rem",letterSpacing:".08em",color:"#fff",lineHeight:"1"}},"SBI PO 2026"),
+      h("div",{style:{fontSize:".58rem",color:"#444",letterSpacing:".12em",fontFamily:"'JetBrains Mono',monospace"}},"10 HRS · DAILY SECTIONALS + MOCK · 74 DAYS · MAY 19 → AUG 1")
+    ),
+    h("div",{style:{display:"flex",gap:"5px"}},
+      ...["day","all"].map(v=>
+        h("button",{style:{background:state.view===v?"#f5c842":"transparent",color:state.view===v?"#000":"#555",border:"1px solid "+(state.view===v?"#f5c842":"#252535"),borderRadius:"4px",padding:"3px 9px",fontSize:".62rem",fontWeight:"700",letterSpacing:".06em",textTransform:"uppercase"},onClick:()=>{state.view=v;render();}},v==="day"?"Day":"All")
+      )
+    )
+  );
+  wrap.appendChild(topBar);
+
+  if(state.view==="day"){
+    const day = ALL_DAYS[state.selectedIdx];
+    const pc  = PC[day.phase];
+    const dDone  = dayDone(state.selectedIdx);
+    const dTotal = dayTotal(state.selectedIdx);
+    const dPct   = dTotal?Math.round((dDone/dTotal)*100):0;
+
+    // Day nav
+    const nav = h("div",{style:{background:"#0d0d1a",borderBottom:"1px solid #1a1a2e",padding:"7px 13px",display:"flex",alignItems:"center",gap:"8px"}},
+      h("button",{className:"nav-btn",style:{background:"#141424",border:"1px solid #252535",color:"#777",borderRadius:"4px",padding:"4px 10px",fontSize:".9rem"},onClick:()=>{state.selectedIdx=Math.max(0,state.selectedIdx-1);render();}},"‹"),
+      h("div",{style:{flex:"1",textAlign:"center"}},
+        h("div",{style:{fontFamily:"'Bebas Neue',sans-serif",fontSize:"1.45rem",letterSpacing:".04em",color:"#fff",lineHeight:"1"}},day.dateStr),
+        h("div",{style:{display:"flex",alignItems:"center",justifyContent:"center",gap:"5px",marginTop:"2px"}},
+          h("span",{style:{fontSize:".58rem",color:pc.text,fontFamily:"'JetBrains Mono',monospace"}},`${day.label} · ${pc.label} · Day ${state.selectedIdx+1}/74`),
+          day.hasMock&&h("span",{style:{fontSize:".52rem",background:pc.bg,color:pc.border,border:"1px solid "+pc.border+"55",borderRadius:"3px",padding:"1px 4px",fontFamily:"'JetBrains Mono',monospace"}},"MOCK"),
+          day.isExam&&h("span",{style:{fontSize:".52rem",background:"rgba(224,92,122,.15)",color:"#f9a8d4",border:"1px solid rgba(224,92,122,.3)",borderRadius:"3px",padding:"1px 4px",fontFamily:"'JetBrains Mono',monospace"}},"EXAM")
+        )
+      ),
+      h("button",{className:"nav-btn",style:{background:"#141424",border:"1px solid #252535",color:"#777",borderRadius:"4px",padding:"4px 10px",fontSize:".9rem"},onClick:()=>{state.selectedIdx=Math.min(ALL_DAYS.length-1,state.selectedIdx+1);render();}},"›")
+    );
+    wrap.appendChild(nav);
+
+    // Day progress
+    const progBar = h("div",{style:{padding:"5px 13px 0",background:"#080810"}},
+      h("div",{style:{display:"flex",justifyContent:"space-between",fontSize:".58rem",color:"#444",marginBottom:"3px",fontFamily:"'JetBrains Mono',monospace"}},
+        h("span",{},"TODAY"),h("span",{style:{color:pc.text}},`${dDone}/${dTotal} · ${dPct}%`)
+      ),
+      h("div",{style:{height:"2px",background:"#1a1a2e",borderRadius:"1px"}},
+        h("div",{style:{height:"100%",background:dPct===100?"#3ecf8e":pc.border,width:dPct+"%",borderRadius:"1px",transition:"width .3s"}})
+      )
+    );
+    wrap.appendChild(progBar);
+
+    // Section tabs
+    const tabs = h("div",{style:{display:"flex",overflowX:"auto",borderBottom:"1px solid #1a1a2e",background:"#0d0d1a"}},
+      ...[...SECTIONS,{key:"schedule",label:"Schedule",icon:"⏰",color:"#888",bg:"transparent"}].map(sec=>{
+        const isActive = state.tab===sec.key;
+        const sDone = sec.key!=="schedule"?sectionDone(state.selectedIdx,sec.key):0;
+        const sTotal = sec.key!=="schedule"?(day.tasks[sec.key]?.length||0):0;
+        return h("button",{style:{flex:"0 0 auto",padding:"7px 10px",fontSize:".65rem",fontWeight:"600",letterSpacing:".04em",background:"transparent",color:isActive?sec.color:"#3a3a5a",border:"none",borderBottom:"2px solid "+(isActive?sec.color:"transparent"),cursor:"pointer",textTransform:"uppercase",display:"flex",flexDirection:"column",alignItems:"center",gap:"1px",whiteSpace:"nowrap"},onClick:()=>{state.tab=sec.key;render();}},
+          h("span",{},`${sec.icon} ${sec.label}`),
+          sec.key!=="schedule"&&sTotal>0&&h("span",{style:{fontSize:".5rem",color:sDone===sTotal?"#3ecf8e":isActive?sec.color:"#2a2a4a",fontFamily:"'JetBrains Mono',monospace"}},`${sDone}/${sTotal}`)
+        );
+      })
+    );
+    wrap.appendChild(tabs);
+
+    // Section mini progress bars
+    if(state.tab!=="schedule"){
+      const miniProg = h("div",{style:{padding:"4px 13px 0",background:"#080810"}},
+        ...SECTIONS.map(sec=>{
+          const sd=sectionDone(state.selectedIdx,sec.key);
+          const st=(day.tasks[sec.key]?.length||0);
+          const sp=st?Math.round((sd/st)*100):0;
+          return h("div",{style:{display:"flex",alignItems:"center",gap:"6px",marginBottom:"3px"}},
+            h("div",{style:{fontSize:".55rem",color:state.tab===sec.key?sec.color:"#2a2a4a",fontFamily:"'JetBrains Mono',monospace",width:"64px",flexShrink:"0"}},`${sec.icon} ${sec.label}`),
+            h("div",{style:{flex:"1",height:"2px",background:"#1a1a2e",borderRadius:"1px"}},
+              h("div",{style:{height:"100%",background:sp===100?"#3ecf8e":sec.color,width:sp+"%",borderRadius:"1px",transition:"width .3s",opacity:state.tab===sec.key?"1":"0.3"}})
+            ),
+            h("div",{style:{fontSize:".52rem",color:sp===100?"#3ecf8e":"#333",fontFamily:"'JetBrains Mono',monospace",width:"28px",textAlign:"right"}},`${sd}/${st}`)
+          );
+        })
+      );
+      wrap.appendChild(miniProg);
+    }
+
+    // Content scroll area
+    const content = h("div",{className:"fu",style:{flex:"1",overflowY:"auto",padding:"8px 13px 90px"}});
+
+    if(state.tab==="schedule"){
+      const schedWrap = h("div",{style:{display:"flex",flexDirection:"column",gap:"3px"}},
+        h("div",{style:{fontSize:".58rem",color:"#333",letterSpacing:".12em",textTransform:"uppercase",fontFamily:"'JetBrains Mono',monospace",marginBottom:"5px"}},
+          day.isExam?"EXAM DAY SCHEDULE":`10-HOUR SCHEDULE · ${day.hasMock?"MOCK DAY":"STUDY DAY"}`)
+      );
+      for(const slot of day.schedule){
+        const isMock=slot.act?.includes("MOCK")||slot.act?.includes("EXAM");
+        const secInfo=SECTIONS.find(s=>s.key===slot.s);
+        const secColor=secInfo?secInfo.color:"#444";
+        const isDone2=slot.act?.includes("Done ✓");
+        schedWrap.appendChild(h("div",{style:{display:"flex",gap:"8px",alignItems:"flex-start",background:isMock?"rgba(245,200,66,0.06)":slot.s&&secInfo?secInfo.bg:"#0e0e1c",border:"1px solid "+(isMock?"rgba(245,200,66,.2)":slot.s?secColor+"33":"#1a1a2e"),borderRadius:"5px",padding:"7px 10px"}},
+          h("div",{style:{fontFamily:"'JetBrains Mono',monospace",fontSize:".62rem",color:isMock?"#fcd34d":slot.s?secColor:"#333",minWidth:"68px",flexShrink:"0",marginTop:"1px"}},slot.time),
+          h("div",{style:{flex:"1",fontSize:".76rem",color:isMock?"#fcd34d":isDone2?"#3ecf8e":slot.s?secColor+"cc":"#7070a0",fontWeight:isMock?"600":"400",lineHeight:"1.4"}},slot.act)
+        ));
+      }
+      content.appendChild(schedWrap);
+    } else {
+      const currentSec = SECTIONS.find(s=>s.key===state.tab)||SECTIONS[0];
+      const secWrap = h("div",{style:{display:"flex",flexDirection:"column",gap:"4px"}});
+      // Header
+      secWrap.appendChild(h("div",{style:{display:"flex",alignItems:"center",gap:"8px",marginBottom:"6px",padding:"8px 10px",background:currentSec.bg,border:"1px solid "+currentSec.color+"33",borderRadius:"6px"}},
+        h("span",{style:{fontSize:"1.1rem"}},currentSec.icon),
+        h("div",{},
+          h("div",{style:{fontSize:".8rem",color:currentSec.color,fontWeight:"600"}},`${currentSec.label} Tasks`),
+          h("div",{style:{fontSize:".62rem",color:"#555",fontFamily:"'JetBrains Mono',monospace"}},`${sectionDone(state.selectedIdx,state.tab)}/${day.tasks[state.tab]?.length||0} done`)
+        )
+      ));
+      const taskList = day.tasks[state.tab]||[];
+      if(taskList.length===0){
+        secWrap.appendChild(h("div",{style:{padding:"20px",textAlign:"center",color:"#333",fontSize:".78rem"}},`Rest day — no ${state.tab} tasks today`));
+      }
+      for(let ti=0;ti<taskList.length;ti++){
+        const task=taskList[ti];
+        const isDone=!!state.checked[`${state.selectedIdx}-${state.tab}-${ti}`];
+        const tagStyle=TAG_STYLE[task.tag]||TAG_STYLE.review;
+        const isMock=task.tag==="mock";
+        const isSect=task.tag==="sectional";
+        const key=`${state.selectedIdx}-${state.tab}-${ti}`;
+        const row=h("div",{className:"tr",style:{display:"flex",alignItems:"flex-start",gap:"9px",background:isDone?"rgba(62,207,142,0.04)":isMock?"rgba(245,200,66,0.04)":"#0e0e1c",border:"1px solid "+(isDone?"rgba(62,207,142,.18)":isMock?"rgba(245,200,66,.22)":isSect?currentSec.color+"44":"#1a1a2e"),borderRadius:"6px",padding:"9px 10px",cursor:"pointer",transition:"all .12s"},onClick:()=>{state.checked[key]=!state.checked[key];saveChecked();render();}},
+          h("div",{style:{width:"16px",height:"16px",borderRadius:"3px",flexShrink:"0",marginTop:"2px",border:"1.5px solid "+(isDone?"#3ecf8e":isMock?"#f5c842":isSect?currentSec.color:"#2a2a4a"),background:isDone?"#3ecf8e":"transparent",display:"flex",alignItems:"center",justifyContent:"center",transition:"all .12s"}},
+            isDone&&h("span",{style:{color:"#000",fontSize:".6rem",fontWeight:"800"}},"✓")
+          ),
+          h("div",{style:{flex:"1"}},
+            h("div",{style:{fontSize:".78rem",lineHeight:"1.4",color:isDone?"#444":isMock?"#fcd34d":isSect?currentSec.text:"#c0c0da",textDecoration:isDone?"line-through":"none",fontWeight:(isMock||isSect)?"600":"400"}},task.text),
+            h("div",{style:{fontSize:".55rem",color:isDone?"#2a3a2a":tagStyle.color,fontFamily:"'JetBrains Mono',monospace",letterSpacing:".06em",marginTop:"2px"}},tagStyle.label)
+          )
+        );
+        secWrap.appendChild(row);
+      }
+      content.appendChild(secWrap);
+    }
+
+    // Quick jump
+    const jump = h("div",{style:{marginTop:"12px",background:"#0e0e1c",border:"1px solid #1a1a2e",borderRadius:"6px",padding:"9px 10px"}},
+      h("div",{style:{fontSize:".55rem",color:"#2a2a4a",letterSpacing:".12em",textTransform:"uppercase",fontFamily:"'JetBrains Mono',monospace",marginBottom:"5px"}},"Jump"),
+      h("div",{style:{display:"flex",flexWrap:"wrap",gap:"3px"}},
+        ...[0,7,14,21,28,35,42,49,56,63,70].filter(i=>i<ALL_DAYS.length).map(i=>{
+          const d=ALL_DAYS[i];
+          const pc2=PC[d.phase];
+          const inRange=Math.abs(state.selectedIdx-i)<7;
+          return h("button",{style:{background:inRange?pc2.border:"#141424",color:inRange?"#000":"#444",border:"1px solid "+(inRange?pc2.border:"#252535"),borderRadius:"3px",padding:"2px 6px",cursor:"pointer",fontSize:".58rem",fontFamily:"'JetBrains Mono',monospace"},onClick:()=>{state.selectedIdx=i;render();}},d.dateStr.split(",")[1]?.trim()||`D${i+1}`);
+        })
+      )
+    );
+    content.appendChild(jump);
+    wrap.appendChild(content);
+
+  } else {
+    // ALL DAYS
+    const allWrap = h("div",{style:{flex:"1",overflowY:"auto",padding:"10px 13px 90px"}},
+      h("div",{style:{display:"flex",flexDirection:"column",gap:"3px"}},
+        ...ALL_DAYS.map((d,di)=>{
+          const dn=dayDone(di),dt=dayTotal(di),dp=dt?Math.round((dn/dt)*100):0;
+          const dpc=PC[d.phase];
+          const isSelected=state.selectedIdx===di;
+          const row=h("div",{className:"pill",style:{display:"flex",alignItems:"center",gap:"7px",background:isSelected?dpc.bg:"#0e0e1c",border:"1px solid "+(isSelected?dpc.border+"55":d.hasMock?dpc.border+"25":"#1a1a2e"),borderRadius:"5px",padding:"6px 9px",cursor:"pointer",transition:"all .12s"},onClick:()=>{state.selectedIdx=di;state.view="day";state.tab="quant";render();}},
+            h("div",{style:{minWidth:"88px"}},
+              h("div",{style:{fontSize:".74rem",color:"#c0c0da",fontWeight:"500"}},d.dateStr),
+              h("div",{style:{fontSize:".56rem",color:dpc.text,fontFamily:"'JetBrains Mono',monospace"}},d.label)
+            ),
+            h("div",{style:{flex:"1"}},
+              h("div",{style:{height:"2px",background:"#1a1a2e",borderRadius:"1px"}},
+                h("div",{style:{height:"100%",background:dp===100?"#3ecf8e":dpc.border,width:dp+"%",borderRadius:"1px",transition:"width .3s"}})
+              )
+            ),
+            h("div",{style:{fontSize:".58rem",color:dp===100?"#3ecf8e":"#333",fontFamily:"'JetBrains Mono',monospace",minWidth:"30px",textAlign:"right"}},`${dn}/${dt}`),
+            d.hasMock&&h("div",{style:{fontSize:".5rem",color:dpc.border,background:dpc.bg,border:"1px solid "+dpc.border+"44",borderRadius:"2px",padding:"1px 4px",fontFamily:"'JetBrains Mono',monospace",flexShrink:"0"}},"M"),
+            d.isExam&&h("div",{style:{fontSize:".5rem",color:"#f9a8d4",background:"rgba(224,92,122,.12)",border:"1px solid rgba(224,92,122,.3)",borderRadius:"2px",padding:"1px 4px",flexShrink:"0"}},"★")
+          );
+          return row;
+        })
+      )
+    );
+    wrap.appendChild(allWrap);
+  }
+
+  // Bottom bar
+  const totalTasks = ALL_DAYS.reduce((s,_,di)=>s+dayTotal(di),0);
+  const totalDone  = ALL_DAYS.reduce((s,_,di)=>s+dayDone(di),0);
+  const totalPct   = Math.round((totalDone/totalTasks)*100)||0;
+  wrap.appendChild(h("div",{style:{position:"fixed",bottom:"0",left:"0",right:"0",background:"#0d0d1a",borderTop:"1px solid #1a1a2e",padding:"6px 13px"}},
+    h("div",{style:{display:"flex",justifyContent:"space-between",fontSize:".56rem",color:"#2a2a4a",marginBottom:"3px",fontFamily:"'JetBrains Mono',monospace"}},
+      h("span",{},"OVERALL · 74 DAYS"),
+      h("span",{style:{color:"#f5c842"}},`${totalDone}/${totalTasks} · ${totalPct}%`)
+    ),
+    h("div",{style:{height:"3px",background:"#1a1a2e",borderRadius:"2px"}},
+      h("div",{style:{height:"100%",background:"linear-gradient(90deg,#3d8ef8,#a855f7,#3ecf8e,#f87171,#f5c842)",width:totalPct+"%",borderRadius:"2px",transition:"width .4s"}})
+    )
+  ));
+
+  return wrap;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// BOOT
+// ─────────────────────────────────────────────────────────────────────────────
+loadChecked();
+// Auto-jump to today
+(function(){
+  const today=new Date();
+  const start=new Date(2026,4,19);
+  const diff=Math.floor((today-start)/86400000);
+  if(diff>=0&&diff<ALL_DAYS.length) state.selectedIdx=diff;
+})();
+render();
+</script>
+</body>
+</html>
